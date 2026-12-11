@@ -1,7 +1,7 @@
 # Waterski Ramp Controller
 
 **A complete, open motorized waterski jump ramp: the software _and_ the hardware, documented so you can build
-your own.** Everything we used on our ramp is in this repo:
+your own.** Everything we designed and built for our ramp is in this repo:
 
 - **Software:** firmware for the **ramp controller**, which drives the lift motor, the water pump and the height
   sensors, and for the handheld **remotes**, which talk to it over LoRa radio. There's also a browser flasher, so
