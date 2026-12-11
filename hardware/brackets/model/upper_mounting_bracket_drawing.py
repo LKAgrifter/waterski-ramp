@@ -18,7 +18,7 @@ def upper_mounting_bracket_drawing():
                          "PIN PLATE AND FLANGE AT 90 DEG, GUSSETS FLUSH WITH BOTH SIDE EDGES. WELD ALL JOINTS.",
                          "BOLT FLANGE: 4 HOLES 7/16 FOR 3/8 BOLTS, 1-1/2 SQUARE PATTERN, CENTRED ACROSS THE WIDTH, "
                          "NEAREST HOLES 1 FROM THE FREE EDGE. BOLTS THROUGH THE DECK CROSSBEAM BOTTOM FLANGE.",
-                         "PIN HOLE 1-1/4 (JACK TOP PIVOT PIN, THROUGH HINGE HOLDER OF WSR-BRK-01)."])
+                         "PIN HOLE 1-1/4 FOR THE 1 JACK PIVOT PIN (THROUGH THE BUSHED HINGE HOLDER OF WSR-BRK-01)."])
     top, front, right, iso = sheet.three_views(part, iso=True)
     top.overall()
     top.dim((0, PIN_HOLE[1] * IN, PIN_T * IN), (PIN_HOLE[0] * IN, PIN_HOLE[1] * IN, PIN_T * IN))

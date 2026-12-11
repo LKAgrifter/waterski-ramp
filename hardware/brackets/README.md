@@ -39,13 +39,18 @@ deck crossbeam (bottom flange)
 2. **Mounting bracket to jack.** Bolt the mounting bracket's plate to the upper jack's side ear with 5/8 in bolts
    through the plate's two columns of 0.70 in holes (6 per column at 2.2 in pitch). Which holes line up with the
    ear sets where the jack sits on the bracket, so you can move it to change the height range.
-3. **Pin.** Line the sleeve up between the two deck brackets and push the pin through bracket, sleeve and
-   bracket. Retain it at both ends (washer and cotter pin or a clevis pin's head). Grease the sleeve.
+3. **Pin.** Press the split bushing(s) into the hinge holder. Line the sleeve up between the two deck brackets and
+   push the 1 in pin through bracket, bushing and bracket. Retain it at both ends (washer and cotter pin, or a
+   clevis pin's head).
 
 Measure the bolt lengths on the ramp: they depend on the crossbeam flange and jack ear thicknesses.
 
-> **Check the pin size.** The sleeve bore and the deck brackets' pin holes are 1-1/4 in in the as-built CAD.
-> The simulator's model uses a 1 in clevis pin. Note the pin actually used here.
+> **Pin and bushing.** The jack pivot pin is **1 in**. The hinge holder's 1-1/4 in bore takes split hardened
+> bushings, 1 in ID x 1-1/4 in OD (Bailey Hydraulics
+> [split hardened bushing](https://www.baileyhydraulics.com/Split-Hardened-Bushings-1-I-D-1-1-4-O-D-_6/),
+> SKU 153859, 2 in long; also sold 1/2, 1 and 1-1/2 in long). The sleeve is 2-3/4 in long, so a bushing can be
+> stacked with a shorter one or left short of the end. The deck brackets' pin holes are 1-1/4 in, so the 1 in pin
+> is loose in them.
 
 ## Fabrication
 
@@ -56,9 +61,10 @@ Measure the bolt lengths on the ramp: they depend on the crossbeam flange and ja
   from the plate end.
 - Tube: 5 x 2 x 1/4 wall rectangular tube, 16-1/2 long, centred under the plate with flush ends. Its bottom
   wall has the same slot, 1-1/2 in wide, and a 2 in hole for the sleeve.
-- Hinge holder: 2 OD x 1-1/4 ID x 2-3/4 long, through plate and tube, 1/4 in proud of the plate's top.
+- Hinge holder: 2 OD x 1-1/4 ID x 2-3/4 long, through plate and tube, 1/4 in proud of the plate's top. Its bore
+  takes the 1 x 1-1/4 split bushings.
 - Welds: tube to plate 1/4 in fillet both sides, full length, plus a slot (plug) weld through the plate slot.
-  Sleeve: 1/4 in fillet all round at the plate's top and at the tube's bottom. Check the pin still fits the bore
+  Sleeve: 1/4 in fillet all round at the plate's top and at the tube's bottom. Check the bushing still fits the bore
   after welding.
 
 **Upper mounting bracket:**

@@ -10,7 +10,8 @@ def hinge_holder_drawing():
                   material="ASTM A36 STEEL", units="in", revision="A", author=inch.AUTHOR,
                   notes=["DIMENSIONS IN INCHES. QTY 2 PER RAMP (ONE PER WSR-BRK-01).",
                          "CUT FROM 2 OD x 1-1/4 ID TUBE OR BAR, SQUARE ENDS, DEBURR BORE.",
-                         "WELDED INTO WSR-BRK-01: SEE THAT DRAWING."])
+                         "WELDED INTO WSR-BRK-01: SEE THAT DRAWING.",
+                         "BORE TAKES 1 ID x 1-1/4 OD SPLIT HARDENED BUSHINGS (BAILEY HYDRAULICS 153859, 2 LONG) FOR A 1 PIN."])
     top, front, right = sheet.three_views(part)
     top.hole((0, 0, SLEEVE_L * IN), SLEEVE_ID * IN, thru=True, angle=30)
     top.diameter((0, 0, SLEEVE_L * IN), SLEEVE_OD / 2 * IN, angle=-30)

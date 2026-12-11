@@ -14,7 +14,7 @@ def mounting_bracket_drawing():
                          "TUBE CENTRED UNDER PLATE, ENDS FLUSH WITH PLATE ENDS.",
                          "WELD TUBE TO PLATE: 1/4 FILLET BOTH SIDES, FULL LENGTH, + SLOT (PLUG) WELD THROUGH PLATE SLOT.",
                          "HINGE HOLDER THROUGH PLATE AND TUBE, 1/4 PROUD OF PLATE TOP. 1/4 FILLET ALL ROUND AT PLATE AND TUBE BOTTOM.",
-                         "BOLT HOLES TAKE 5/8 BOLTS (JACK EAR). PIN BORE 1-1/4: CHECK PIN FIT AFTER WELDING.",
+                         "BOLT HOLES TAKE 5/8 BOLTS (JACK EAR). BORE 1-1/4 TAKES 1 ID x 1-1/4 OD SPLIT BUSHINGS FOR THE 1 PIN: CHECK FIT AFTER WELDING.",
                          "PLATE SLOT 2 WIDE, FULL ROUND ENDS, END CENTRES 3.75 AND 10.75 FROM PLATE END. TUBE BOTTOM WALL: SAME, 1-1/2 WIDE.",
                          "AS BUILT 2026-12-04 (SOLIDWORKS: Mounting Bracket Redesign.SLDPRT)."])
     top, front, right, iso = sheet.three_views(part, iso=True)
