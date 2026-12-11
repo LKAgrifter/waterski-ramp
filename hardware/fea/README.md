@@ -8,6 +8,8 @@ linear static studies, iterative solver, every body ASTM A36 steel (yield 250 MP
 *Main mounting bracket under side loading: peak von Mises about 42 MPa (4.21e7 N/m²) against A36's 250 MPa
 yield, a factor of safety of about 6. Deformation is exaggerated in the plot.*
 
+The upper mounting bracket's result plot isn't here yet: add it to `images/` as `upper-mounting-bracket-von-mises.png`.
+
 ## Studies
 
 | Study | Model | Fixtures | Loads |

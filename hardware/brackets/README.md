@@ -20,6 +20,35 @@ bought hardware and isn't documented here.
 |---|---|
 | ![Upper mounting bracket](images/upper-mounting-bracket.png) | ![Upper mounting bracket, bolt flange](images/upper-mounting-bracket-back.png) |
 
+## On the ramp
+
+![Jack with the mounting bracket and deck brackets installed](photos/ramp-installed-overview.jpg)
+
+*Motor-side jack on the ramp: the mounting bracket bolted to the upper jack, pinned between the deck brackets
+under the deck crossbeam (top).*
+
+| Installed, close up | Installed, from the side |
+|---|---|
+| ![Installed bracket close-up](photos/installed-bracket-closeup.jpg) | ![Jack and brackets installed](photos/installed-jack-and-brackets.jpg) |
+
+| Deck brackets bolted to the deck crossbeam |
+|---|
+| ![Upper brackets on the deck crossbeam](photos/upper-brackets-on-deck-crossbeam.jpg) |
+
+## Build photos
+
+**Mounting bracket**
+
+| Tube in the press | Hole for the sleeve in the tube | Plate and slot on the tube | Plate welded to the tube |
+|---|---|---|---|
+| ![](photos/tube-in-press.jpg) | ![](photos/sleeve-hole-in-tube.jpg) | ![](photos/plate-slot-on-tube.jpg) | ![](photos/plate-welded-to-tube.jpg) |
+
+**Upper mounting brackets**
+
+| Pin plate and flange welded | Weld at the corner | Before the gussets | Gussets welded |
+|---|---|---|---|
+| ![](photos/upper-bracket-plates-welded.jpg) | ![](photos/upper-bracket-weld.jpg) | ![](photos/upper-bracket-before-gussets.jpg) | ![](photos/upper-bracket-gussets-welded.jpg) |
+
 ## How they go together
 
 ```
@@ -98,6 +127,7 @@ brackets/
                 Upper_Mounting_Bracket.SLDPRT                 (still 17/32 holes, see above)
                 Hinge Holder.SLDPRT / .SLDDRW
   images/     renders used on this page
+  photos/     build and install photos (resized from the team's Pictures folder)
   model/      the Python (build123d) source that the STEP files and PDF drawings are generated from
 ```
 
