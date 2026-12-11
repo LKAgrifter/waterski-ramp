@@ -1,0 +1,10 @@
+# CalculiX / gmsh run outputs (large; regenerate with run_all.py)
+*.inp
+*.frd
+*.dat
+*.sta
+*.cvg
+*.12d
+*_ccx.log
+log*.txt
+results.json
