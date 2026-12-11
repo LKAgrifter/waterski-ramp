@@ -8,6 +8,12 @@ and fit it, and the strength, fatigue and wear numbers behind it.
 
 *The coupler turning with the shafts aligned and then misaligned, with and without the FEA stress overlay.*
 
+> **How this was made.** The coupler geometry, the hand calculations, the CalculiX FEA, the fatigue and wear
+> estimates, the report and this page were produced with Claude (Anthropic's AI assistant), working with the
+> project owner. Material properties come from the filament datasheets, and fatigue and wear rates are textbook
+> estimates for printed plastics, not test data. Treat the numbers as engineering estimates: check them, and
+> test the printed parts on the ramp before relying on them.
+
 ## Why it's a floating link
 
 The first adapter was a single rigid ASA part, printed upright. The motor and jack shafts are never perfectly in
