@@ -5,8 +5,8 @@ pump and the height sensors, and handheld **remotes** that talk to it over LoRa 
 
 Both run on the **Heltec WiFi LoRa 32 (V3)** board (ESP32-S3 + SX1262 LoRa radio + 128x64 OLED).
 
-> Hardware files are under `hardware/`: the controller PCB, and the jack brackets with drawings and build notes
-> (`hardware/brackets/README.md`).
+> Hardware files are under `hardware/`: the controller PCB, the jack brackets with drawings and build notes
+> (`hardware/brackets/README.md`), and the 3D-printed motor-to-jack coupler (`hardware/coupler/README.md`).
 
 ## What's in here
 
@@ -15,7 +15,7 @@ firmware/
   Ramp_Control/   Ramp controller sketch (open Ramp_Control.ino in the Arduino IDE)
   Ramp_Remote/    Remote sketch (open Ramp_Remote.ino in the Arduino IDE)
 flasher/          Browser flasher page (published to GitHub Pages by the build)
-hardware/         PCB, CAD, jack bracket drawings and FEA
+hardware/         PCB, CAD, jack bracket drawings, motor coupler and FEA
 docs/             USER_GUIDE.md (how to use it), DEVELOPMENT.md (how it works), ARDUINO_IDE_SETUP.md (step-by-step guide)
 tests/host/       PC simulation tests (optional - see tests/host/README.md)
 .github/          Automatic build: tests, compiles both sketches, publishes the flasher
