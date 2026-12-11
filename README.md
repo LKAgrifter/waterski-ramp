@@ -1,9 +1,27 @@
 # Waterski Ramp Controller
 
-Firmware for a motorized waterski jump ramp: a **ramp controller** that drives the lift motor, the ramp's water
-pump and the height sensors, and handheld **remotes** that talk to it over LoRa radio.
+**A complete, open motorized waterski jump ramp: the software _and_ the hardware, documented so you can build
+your own.** Everything we used on our ramp is in this repo:
 
-Both run on the **Heltec WiFi LoRa 32 (V3)** board (ESP32-S3 + SX1262 LoRa radio + 128x64 OLED).
+- **Software:** firmware for the **ramp controller**, which drives the lift motor, the water pump and the height
+  sensors, and for the handheld **remotes**, which talk to it over LoRa radio. There's also a browser flasher, so
+  you can program a board without installing anything.
+- **Hardware:** the controller circuit board (KiCad files and Gerbers ready to order), the steel jack brackets
+  (fabrication drawings, CAD and FEA), the motor-to-jack coupler (3D-print files), and photos of the real build.
+
+Both the controller and the remotes run on the off-the-shelf **Heltec WiFi LoRa 32 (V3)** board (ESP32-S3 +
+SX1262 LoRa radio + 128x64 OLED). On the ramp, it plugs into the controller PCB below.
+
+![The ramp controller PCB: the Heltec board plugs into the two headers; screw terminals for the relays, height sensors, buttons and current sensor](hardware/images/controller-pcb.jpg)
+
+*The ramp controller PCB ([`hardware/pcb/`](hardware/README.md)). The Heltec board plugs into the two headers.
+Screw terminals connect the motor, direction and pump relays, the four height sensors, the buttons and the
+current sensor.*
+
+**To build one:** order the PCB from the Gerbers and solder it, flash the Heltec boards from the
+[browser flasher](https://lkagrifter.github.io/waterski-ramp/), make the jack brackets from the drawings in
+[`hardware/brackets/`](hardware/brackets/README.md), and wire it up following [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
+("Hardware facts the code depends on").
 
 ## The hardware
 
