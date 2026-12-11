@@ -10,7 +10,7 @@ and fit it, and the strength, fatigue and wear numbers behind it.
 
 ## Why it's a floating link
 
-The first adapter was a single rigid ASA part, printed upright. The motor and jack shafts are never perfectly in
+The first adapter was a single rigid PLA (with planned ASA) part, printed upright. The motor and jack shafts are never perfectly in
 line, so every revolution bent it, and it cracked through the middle.
 
 The current coupler is a **double-pin floating link**: in effect a double U-joint. Three parts make it up:
