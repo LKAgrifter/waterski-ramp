@@ -5,8 +5,29 @@ pump and the height sensors, and handheld **remotes** that talk to it over LoRa 
 
 Both run on the **Heltec WiFi LoRa 32 (V3)** board (ESP32-S3 + SX1262 LoRa radio + 128x64 OLED).
 
-> Hardware files are under `hardware/`: the controller PCB, the jack brackets with drawings and build notes
-> (`hardware/brackets/README.md`), and the 3D-printed motor-to-jack coupler (`hardware/coupler/README.md`).
+## The hardware
+
+![The ramp's motor-side jack with the brackets, motor coupler and controller installed](hardware/brackets/photos/ramp-installed-overview.jpg)
+
+The ramp's height is set by two trailer jacks under the deck. A gearmotor drives the jacks through a 3D-printed
+coupler, and the controller in the clear box switches the motor, reads the height sensors on the jack and runs the
+water pump. Everything the team designed and built is documented under [`hardware/`](hardware/):
+
+- **Jack brackets** ([`hardware/brackets/`](hardware/brackets/README.md)): the steel brackets that connect each
+  jack to the deck. A welded mounting bracket bolts to the jack and carries a bushed pin sleeve, and four deck
+  brackets bolt to the deck crossbeam and hold the 1 in pivot pin. Fabrication drawings, STEP and SolidWorks
+  files, build and install photos.
+- **Bracket FEA** ([`hardware/fea/`](hardware/fea/README.md)): SOLIDWORKS Simulation stress studies of the
+  brackets.
+- **Motor-to-jack coupler** ([`hardware/coupler/`](hardware/coupler/README.md)): the 3D-printed floating link
+  between the motor and the jack's input shaft. STL and STEP files, print and fit notes, and its strength, fatigue
+  and FEA analysis.
+- **Controller PCB** ([`hardware/pcb/`](hardware/README.md)): the KiCad project, BOM and Gerbers for the ramp
+  control board, plus its 3D model.
+
+| Mounting bracket and deck brackets, installed | Coupler, aligned and misaligned |
+|---|---|
+| ![Mounting bracket and deck brackets on the jack](hardware/brackets/photos/installed-bracket-closeup.jpg) | ![Coupler animation](hardware/coupler/images/coupler-animation.gif) |
 
 ## What's in here
 
