@@ -63,6 +63,8 @@ coupler/
     Coupler_Hub_loose.stl     hub, 0.4 mm key clearance (slides on by hand)
   step/
     Coupler_Assembly.step     link, hub and a reference jack shaft (used by the FEA)
+  cad/
+    Motor_Shaft_Adapter.f3d   the parametric Fusion design (File > Open in Fusion)
   images/                     pictures on this page
   analysis/
     Coupler_Analysis_Report.pdf    full write-up: hand calcs, FEA, fatigue, wear (12 pages)
@@ -70,13 +72,13 @@ coupler/
     fea/                           CalculiX study (see "Re-running the FEA")
 ```
 
-Both hub STLs have the **4.8 mm set-screw hole** and the 2 mm fillet at the hub-to-stub step. The STEP
-assembly was exported before the set-screw hole was changed to 4.8 mm, so its set-screw hole is the earlier size;
-everything else matches.
+Both hub STLs, the STEP and the Fusion file have the **4.8 mm set-screw hole**, the 2 mm fillet at the
+hub-to-stub step and the 1.6 in jack-hole distance.
 
-The parametric model is the Fusion design **Motor_Shaft_Adapter** (bodies Link, Motor Hub and Jack Shaft),
-driven by user parameters. It isn't in the repo. The main parameters are listed below, so the part can be rebuilt
-in any CAD program.
+`cad/Motor_Shaft_Adapter.f3d` is the parametric Fusion design (bodies Link, Motor Hub and Jack Shaft). Everything
+is driven by user parameters (Modify > Change Parameters): change one and the bores, slots and hub follow. To make
+the loose hub, set `key_clr` to 0.4 mm and export the Motor Hub body. The main parameters are listed below, so
+the part can also be rebuilt in any other CAD program.
 
 | Parameter | Value | What it sets |
 |---|---|---|
@@ -245,6 +247,5 @@ pin, z = 0; hub above it) and update the geometry constants `G` at the top of `r
 ## Open items
 
 - Move the set screw off the keyway on the next hub revision.
-- Re-export `Coupler_Assembly.step` with the 4.8 mm set-screw hole.
 - Field-test the ASA and PETG prints, then switch to PA612-CF.
 - Measure the real lifting torque to confirm the 6.7 lbf·ft estimate.
