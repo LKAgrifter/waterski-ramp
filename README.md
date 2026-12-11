@@ -6,6 +6,9 @@ your own.** Everything we designed and built for our ramp is in this repo:
 - **Software:** firmware for the **ramp controller**, which drives the lift motor, the water pump and the height
   sensors, and for the handheld **remotes**, which talk to it over LoRa radio. There's also a browser flasher, so
   you can program a board without installing anything.
+- **Simulator:** try the ramp without building one. The
+  **[ramp simulator](https://lkagrifter.github.io/waterski-ramp-sim/)** runs the real controller firmware in your
+  browser with a 3D model of the ramp, and it can drive a real controller board over USB.
 - **Hardware:** the controller circuit board (KiCad files and Gerbers ready to order), the steel jack brackets
   (fabrication drawings, CAD and FEA), the motor-to-jack coupler (3D-print files), and photos of the real build.
 
