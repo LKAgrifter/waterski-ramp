@@ -15,7 +15,7 @@ your own.** Everything we designed and built for our ramp is in this repo:
 Both the controller and the remotes run on the off-the-shelf **Heltec WiFi LoRa 32 (V3)** board (ESP32-S3 +
 SX1262 LoRa radio + 128x64 OLED). On the ramp, it plugs into the controller PCB below.
 
-![The ramp controller PCB: the Heltec board plugs into the two headers; screw terminals for the relays, height sensors, buttons and current sensor](hardware/images/controller-pcb.jpg)
+![The ramp controller PCB: the Heltec board plugs into the two headers; screw terminals for the relays, height sensors, buttons and current sensor](hardware/images/controller-pcb.png)
 
 *The ramp controller PCB ([`hardware/pcb/`](hardware/README.md)). The Heltec board plugs into the two headers.
 Screw terminals connect the motor, direction and pump relays, the four height sensors, the buttons and the
