@@ -1,97 +1,54 @@
 # Waterski Ramp Controller
 
-**A complete, open motorized waterski jump ramp: the software _and_ the hardware, documented so you can build
-your own.** Everything we designed and built for our ramp is in this repo:
+[![Firmware build](https://github.com/LKAgrifter/waterski-ramp/actions/workflows/firmware.yml/badge.svg)](https://github.com/LKAgrifter/waterski-ramp/actions/workflows/firmware.yml)
 
-- **Software:** firmware for the **ramp controller**, which drives the lift motor, the water pump and the height
-  sensors, and for the handheld **remotes**, which talk to it over LoRa radio. There's also a browser flasher, so
-  you can program a board without installing anything.
-- **Simulator:** try the ramp without building one. The
-  **[ramp simulator](https://lkagrifter.github.io/waterski-ramp-sim/)** runs the real controller firmware in your
-  browser with a 3D model of the ramp, and it can drive a real controller board over USB.
-- **Hardware:** the controller circuit board (KiCad files and Gerbers ready to order), the steel jack brackets
-  (fabrication drawings, CAD and FEA), the motor-to-jack coupler (3D-print files), and photos of the real build.
+**An open-source motorized waterski jump ramp: the software _and_ the hardware, documented so you can build your
+own.** Pick a height from the ramp or from a handheld remote out on the boat, and the ramp drives itself there.
 
-Both the controller and the remotes run on the off-the-shelf **Heltec WiFi LoRa 32 (V3)** board (ESP32-S3 +
-SX1262 LoRa radio + 128x64 OLED). On the ramp, it plugs into the controller PCB below.
+**[Flash the firmware](https://lkagrifter.github.io/waterski-ramp/)** ·
+**[Try the simulator](https://lkagrifter.github.io/waterski-ramp-sim/)** ·
+**[User guide](docs/USER_GUIDE.md)** ·
+**[Hardware](hardware/README.md)**
 
-![The ramp controller PCB: the Heltec board plugs into the two headers; screw terminals for the relays, height sensors, buttons and current sensor](hardware/images/controller-pcb.png)
-
-*The ramp controller PCB ([`hardware/pcb/`](hardware/README.md)). The Heltec board plugs into the two headers.
-Screw terminals connect the motor, direction and pump relays, the four height sensors, the buttons and the
-current sensor.*
-
-**To build one:** order the PCB from the Gerbers and solder it, flash the Heltec boards from the
-[browser flasher](https://lkagrifter.github.io/waterski-ramp/), make the jack brackets from the drawings in
-[`hardware/brackets/`](hardware/brackets/README.md), and wire it up following [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
-("Hardware facts the code depends on").
-
-## The hardware
-
-![The ramp's motor-side jack with the brackets, motor coupler and controller installed](hardware/brackets/photos/ramp-installed-overview.jpg)
-
-The ramp's height is set by two trailer jacks under the deck. A gearmotor drives the jacks through a 3D-printed
-coupler, and the controller in the clear box switches the motor, reads the height sensors on the jack and runs the water pump. The hardware
-the team designed and built is documented under [`hardware/`](hardware/):
-
-- **Jack brackets** ([`hardware/brackets/`](hardware/brackets/README.md)): the steel brackets that connect each
-  jack to the deck. A welded mounting bracket bolts to the jack and carries a bushed pin sleeve, and four upper
-  mounting brackets bolt to the deck crossbeam and hold the 1 in pivot pin. Fabrication drawings, STEP and SolidWorks
-  files, build and install photos.
-- **Bracket FEA** ([`hardware/fea/`](hardware/fea/README.md)): SOLIDWORKS Simulation stress studies of the
-  brackets.
-- **Motor-to-jack coupler** ([`hardware/coupler/`](hardware/coupler/README.md)): the 3D-printed floating link
-  between the motor and the jack's input shaft. STL and STEP files, print and fit notes, and its analysis.
-- **Controller PCB** ([`hardware/pcb/`](hardware/README.md)): the KiCad project, BOM and Gerbers for the ramp
-  control board, plus its 3D model.
-
-| Mounting bracket and upper mounting brackets, installed | Upper mounting brackets, before they were bolted on |
+| The ramp's jack, brackets and controller | The controller PCB |
 |---|---|
-| ![Mounting bracket and upper mounting brackets on the jack](hardware/brackets/photos/installed-bracket-closeup.jpg) | ![Upper mounting brackets before they were bolted on](hardware/brackets/photos/upper-brackets-before-install.jpg) |
+| ![The ramp's motor-side jack with the brackets, coupler and controller installed](hardware/brackets/photos/ramp-installed-overview.jpg) | ![Ramp controller PCB](hardware/pcb/images/controller-pcb.png) |
 
-## What's in here
+## What's in this project
 
-```
-firmware/
-  Ramp_Control/   Ramp controller sketch (open Ramp_Control.ino in the Arduino IDE)
-  Ramp_Remote/    Remote sketch (open Ramp_Remote.ino in the Arduino IDE)
-flasher/          Browser flasher page (published to GitHub Pages by the build)
-hardware/         PCB, CAD, jack bracket drawings and FEA, motor coupler
-docs/             USER_GUIDE.md (how to use it), DEVELOPMENT.md (how it works), ARDUINO_IDE_SETUP.md (step-by-step guide)
-tests/host/       PC simulation tests (optional - see tests/host/README.md)
-.github/          Automatic build: tests, compiles both sketches, publishes the flasher
-```
+| | |
+|---|---|
+| **Firmware** | Arduino sketches for the **ramp controller** (lift motor, water pump, height sensors) and up to 4 **remotes**, talking over LoRa radio. Both run on the off-the-shelf Heltec WiFi LoRa 32 (V3). |
+| **Browser flasher** | [Program a board](https://lkagrifter.github.io/waterski-ramp/) from Chrome or Edge: nothing to install, always the latest build. |
+| **Simulator** | The [ramp simulator](https://lkagrifter.github.io/waterski-ramp-sim/) runs the real controller firmware in your browser with a 3D model of the ramp, and can drive a real board over USB. |
+| **[Controller PCB](hardware/pcb/README.md)** | KiCad project, Gerbers ready to order, parts list and a connection table for every terminal. |
+| **[Jack brackets](hardware/brackets/README.md)** | Fabrication drawings, STEP and SolidWorks files, install steps, build photos and FEA. |
+| **[Motor coupler](hardware/coupler/README.md)** | The 3D-printed link from the motor to the jack: print files and analysis. |
 
-Each sketch folder is a normal Arduino sketch: every `.ino` file in it opens as a tab and they're compiled
-together. You never need anything outside the folder to build it.
+## Build your own
 
-## Just want to flash a board? Use the browser flasher
+1. **Controller board.** Order the PCB from [`Gerbers.zip`](hardware/pcb/gerbers/Gerbers.zip), solder the parts and
+   set its two jumpers: [PCB guide](hardware/pcb/README.md).
+2. **Firmware.** Flash the ramp controller and each remote with the
+   [browser flasher](https://lkagrifter.github.io/waterski-ramp/), then give each remote its own ID
+   ([Adding a remote](#adding-a-remote)). The flasher never erases the board, so saved settings and the Heltec
+   radio license survive a reflash.
+3. **Mechanical.** Make the jack brackets from the [drawings](hardware/brackets/README.md#fabrication) and print
+   the [coupler](hardware/coupler/README.md).
+4. **Wire and install.** Connect the relays, sensors and buttons using the PCB's
+   [connection table](hardware/pcb/README.md#connections) and the
+   [wiring rules](docs/DEVELOPMENT.md#hardware-facts-the-code-depends-on), and fit the brackets
+   ([install steps](hardware/brackets/README.md#install)). Bought parts: [hardware overview](hardware/README.md#other-parts).
+5. **First run.** The ramp starts in CAL REQUIRED: on its MANUAL page, drive it with the ramp's own buttons until it
+   reaches a height sensor. Read [Safety](#safety) before using it with skiers.
 
-No software to install: open the **flasher page** in Chrome or Edge on a computer, plug in the board, click
-*Install*: **https://lkagrifter.github.io/waterski-ramp/**
+## Using it
 
-The page always has the latest firmware from this repo, built automatically. It never erases the board, so saved
-settings and the board's Heltec radio license are kept.
+Hold **MENU** to step through the pages: HOME, WATER, SET HEIGHT, MANUAL, DIAGNOSTICS, NETWORK. HOME only shows
+status, and heights can only be set on **SET HEIGHT**, so a bumped button can't move the ramp. Full instructions
+with screenshots of every page: **[User guide](docs/USER_GUIDE.md)**.
 
-## Changing the code: Arduino IDE
-
-Full step-by-step guide with pictures: `docs/ARDUINO_IDE_SETUP.md`. The short version:
-
-1. Install the [Arduino IDE](https://www.arduino.cc/en/software) (2.x).
-2. **Add the Heltec boards:** File > Preferences > *Additional boards manager URLs*, add
-   `https://resource.heltec.cn/download/package_heltec_esp32_index.json`
-   then Tools > Board > Boards Manager, search **Heltec ESP32** and install it.
-3. **Install the Heltec library:** Tools > Manage Libraries, search **Heltec ESP32 Dev-Boards** and install it.
-   It provides `LoRaWan_APP.h` (radio) and `HT_SSD1306Wire.h` (screen). No other libraries are needed.
-4. Tools > Board: **Heltec WiFi LoRa 32(V3)**. Pick the board's USB port under Tools > Port.
-5. Open `firmware/Ramp_Control/Ramp_Control.ino` (ramp) or `firmware/Ramp_Remote/Ramp_Remote.ino` (remote)
-   and click **Upload**.
-
-Versions known to work: *(fill in: Arduino IDE x.y, Heltec ESP32 board package x.y.z, Heltec ESP32 Dev-Boards x.y.z)*
-
-**Flash the ramp and the remotes from the same version of this repo.** They share a radio message format.
-
-## Making another remote
+## Adding a remote
 
 Up to **4 remotes** can talk to one ramp.
 
@@ -110,20 +67,47 @@ Up to **4 remotes** can talk to one ramp.
 The radio settings (frequency 915 MHz, SF8, 125 kHz, coding rate 4/6) must match on every unit. They're at the
 top of both main sketches. 915 MHz is for North America; Europe uses 868 MHz.
 
-## Using it (quick version)
+## Changing the code
 
-Full instructions for the ramp controller and the remotes, with screenshots of every page: **[docs/USER_GUIDE.md](docs/USER_GUIDE.md)**.
+Longer guide (draft): [docs/ARDUINO_IDE_SETUP.md](docs/ARDUINO_IDE_SETUP.md). The short version:
 
-Hold **MENU** to step through the pages: HOME, WATER, SET HEIGHT, MANUAL, DIAGNOSTICS, NETWORK.
-HOME only shows status. Heights can only be set on the **SET HEIGHT** page, so a bumped button can't move the
-ramp. See `docs/DEVELOPMENT.md` for the full behaviour, safety logic and settings.
+1. Install the [Arduino IDE](https://www.arduino.cc/en/software) (2.x).
+2. **Add the Heltec boards:** File > Preferences > *Additional boards manager URLs*, add
+   `https://resource.heltec.cn/download/package_heltec_esp32_index.json`
+   then Tools > Board > Boards Manager, search **Heltec ESP32** and install it.
+3. **Install the Heltec library:** Tools > Manage Libraries, search **Heltec ESP32 Dev-Boards** and install it.
+   It provides `LoRaWan_APP.h` (radio) and `HT_SSD1306Wire.h` (screen). No other libraries are needed.
+4. Tools > Board: **Heltec WiFi LoRa 32(V3)**. Pick the board's USB port under Tools > Port.
+5. Open `firmware/Ramp_Control/Ramp_Control.ino` (ramp) or `firmware/Ramp_Remote/Ramp_Remote.ino` (remote)
+   and click **Upload**.
+
+The automatic build uses the latest Heltec board package and library. If a new release breaks the build, pin the
+versions (`CORE_VERSION`, `LIBRARY_VERSION`) in [`.github/workflows/firmware.yml`](.github/workflows/firmware.yml).
+
+**Flash the ramp and the remotes from the same version of this repo.** They share a radio message format.
+
+How the firmware works, its safety logic and every setting: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+## Repository layout
+
+```
+firmware/
+  Ramp_Control/   ramp controller sketch (open Ramp_Control.ino in the Arduino IDE)
+  Ramp_Remote/    remote sketch (open Ramp_Remote.ino)
+flasher/          browser flasher page (published to GitHub Pages by the build)
+hardware/         pcb/, brackets/ (with fea/), coupler/: see hardware/README.md
+docs/             USER_GUIDE.md, DEVELOPMENT.md, ARDUINO_IDE_SETUP.md
+tests/host/       PC tests of the firmware logic (see tests/host/README.md)
+.github/          automatic build: runs the tests, compiles both sketches, publishes the flasher
+```
+
+Each sketch folder is a normal Arduino sketch: every `.ino` file in it opens as a tab and they're compiled together.
 
 ## Safety
 
 This controls a large motorized structure. The firmware has several layers of protection (calibration lockout,
 per-step motor timeout, sensor fault detection, a manual dead-man on the remote), but **firmware is not a
-substitute for hardware safety**: fit a fuse or motor
-thermal cutout, and a way to kill power at the ramp.
+substitute for hardware safety**: fit a fuse or motor thermal cutout, and a way to kill power at the ramp.
 
 ## License
 

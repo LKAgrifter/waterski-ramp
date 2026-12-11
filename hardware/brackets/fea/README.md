@@ -1,6 +1,6 @@
-# FEA: jack brackets
+# Jack bracket FEA
 
-The team checked the as-built jack brackets ([`../brackets/`](../brackets/)) with SOLIDWORKS Simulation:
+The team checked the as-built [jack brackets](../README.md) with SOLIDWORKS Simulation:
 linear static studies, iterative solver, every body ASTM A36 steel (yield 250 MPa).
 
 ![Main mounting bracket, von Mises stress](images/mounting-bracket-von-mises.png)
@@ -27,10 +27,10 @@ is split 2500 to each upper mounting bracket.
 The SOLIDWORKS result files are too big for GitHub: the assembly study's `.CWR` is about 2.2 GB, the two part
 studies 56 MB and 89 MB. They're in the team OneDrive, `Waterski Team CAD/Mounting Bracket FEA Comparison/
 12-4-26 - Brackets - As Built/`, next to the part files. The studies are saved in the part and assembly files
-themselves, so opening those (from `../brackets/cad/` plus the assembly here) and running each study rebuilds
+themselves, so opening those (from `../cad/` plus the assembly here) and running each study rebuilds
 the results.
 
-The assembly looks for its parts next to it: copy the three `.SLDPRT` files from `../brackets/cad/` into this
+The assembly looks for its parts next to it: copy the three `.SLDPRT` files from `../cad/` into this
 folder (or point SOLIDWORKS at them when it asks) before opening it.
 
 The study geometry predates the switch to 3/8 in bolts on the upper brackets (it has 17/32 holes). The 7/16 holes
