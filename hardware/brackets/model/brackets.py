@@ -7,12 +7,12 @@ Mounting bracket ("height adjuster mounting bracket", 2 per ramp, ASTM A36), a w
   - plate 10 x 16-1/2 x 1/4 with 12 bolt holes, a slot (plug weld) and the sleeve hole
   - 5 x 2 x 1/4 wall rectangular tube, 16-1/2 long, under the plate
   - hinge holder sleeve, 2 OD x 1-1/4 ID x 2-3/4 long, through plate and tube
-Origin: plate's bottom face, centred across the width, at the plate end away from the sleeve.
+Origin: plate's bottom face, centered across the width, at the plate end away from the sleeve.
 X = across, Y = along, Z = up (plate on top, tube hanging below).
 
 Upper mounting bracket (deck bracket, 4 per ramp, ASTM A36): 1/2 in pin plate and 1/2 in bolt flange at 90 deg
 with two 3/8 in gussets. Bolt flange holes changed for 3/8 in bolts (7/16 clearance), 1-1/2 square pattern,
-nearest holes 1 in from the flange's free edge, centred across the width.
+nearest holes 1 in from the flange's free edge, centered across the width.
 Origin: outside corner where the pin plate's top meets the bolt flange's back. X = across (0 .. 4),
 Y = along the pin plate (negative), Z = up (bolt flange hangs down to Z = -4).
 """
@@ -25,14 +25,14 @@ IN = 25.4
 PLATE_W, PLATE_L, PLATE_T = 10.0, 16.5, 0.25
 CORNER_R = 0.5
 BOLT_HOLE_D = 0.70
-BOLT_X = 3.75                                   # each column, either side of centre
+BOLT_X = 3.75                                   # each column, either side of center
 BOLT_Y = [1.5 + 2.2 * i for i in range(6)]      # 2.2 pitch
-SLOT_W, SLOT_Y0, SLOT_Y1 = 2.0, 3.75, 10.75     # plate slot: centres of its round ends
+SLOT_W, SLOT_Y0, SLOT_Y1 = 2.0, 3.75, 10.75     # plate slot: centers of its round ends
 SLEEVE_Y = 14.62
 SLEEVE_OD, SLEEVE_ID, SLEEVE_L = 2.0, 1.25, 2.75
 SLEEVE_Z0 = -2.25                               # sleeve runs Z -2.25 .. +0.50
 TUBE_W, TUBE_H, TUBE_T = 5.0, 2.0, 0.25
-TUBE_SLOT_W = 1.5                               # slot in the tube's bottom wall, same end centres as the plate slot
+TUBE_SLOT_W = 1.5                               # slot in the tube's bottom wall, same end centers as the plate slot
 
 
 def mounting_plate():
@@ -85,7 +85,7 @@ PIN_HOLE_D = 1.25
 PIN_HOLE = (2.0, -2.5)               # (X, Y) on the pin plate
 UB_BOLT_D = 7 / 16                   # clearance for 3/8 in bolts
 UB_BOLT_PITCH = 1.5
-UB_EDGE = 1.0                        # nearest hole centres from the flange's free (bottom) edge
+UB_EDGE = 1.0                        # nearest hole centers from the flange's free (bottom) edge
 FLANGE_FREE_Z = -4.0
 UB_BOLT_X = [UB_W / 2 - UB_BOLT_PITCH / 2, UB_W / 2 + UB_BOLT_PITCH / 2]
 UB_BOLT_Z = [FLANGE_FREE_Z + UB_EDGE, FLANGE_FREE_Z + UB_EDGE + UB_BOLT_PITCH]

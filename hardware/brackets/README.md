@@ -64,7 +64,7 @@ deck crossbeam (bottom flange)
 
 1. **Deck brackets.** Bolt two upper mounting brackets to the deck crossbeam's bottom flange at each jack, pin
    plates facing each other with the mounting bracket's sleeve between them. Each uses four 3/8 in bolts, with
-   washers and nuts, through the 1-1/2 in square pattern. Centre the pattern on the flange.
+   washers and nuts, through the 1-1/2 in square pattern. Center the pattern on the flange.
 2. **Mounting bracket to jack.** Bolt the mounting bracket's plate to the upper jack's side ear with 5/8 in bolts
    through the plate's two columns of 0.70 in holes (6 per column at 2.2 in pitch). Which holes line up with the
    ear sets where the jack sits on the bracket, so you can move it to change the height range.
@@ -86,28 +86,28 @@ Measure the bolt lengths on the ramp: they depend on the crossbeam flange and ja
 **Mounting bracket** (weldment, see the drawing's notes):
 
 - Plate: 1/4 x 10 x 16-1/2, corners R1/2. 12 holes 0.70 in for the 5/8 in bolts, a 2 in wide slot (full round
-  ends, end centres 3.75 and 10.75 in from the plate end) and a 2 in hole for the sleeve, its centre 14.62 in
+  ends, end centers 3.75 and 10.75 in from the plate end) and a 2 in hole for the sleeve, its center 14.62 in
   from the plate end.
-- Tube: 5 x 2 x 1/4 wall rectangular tube, 16-1/2 long, centred under the plate with flush ends. Its bottom
+- Tube: 5 x 2 x 1/4 wall rectangular tube, 16-1/2 long, centered under the plate with flush ends. Its bottom
   wall has the same slot, 1-1/2 in wide, and a 2 in hole for the sleeve.
 - Hinge holder: 2 OD x 1-1/4 ID x 2-3/4 long, through plate and tube, 1/4 in proud of the plate's top. Its bore
   takes the 1 x 1-1/4 split bushings.
 - Welds: tube to plate 1/4 in fillet both sides, full length, plus a slot (plug) weld through the plate slot.
-  Sleeve: 1/4 in fillet all round at the plate's top and at the tube's bottom. Check the bushing still fits the bore
+  Sleeve: 1/4 in fillet all around at the plate's top and at the tube's bottom. Check the bushing still fits the bore
   after welding.
 
 **Upper mounting bracket:**
 
-- Pin plate 1/2 x 4 x 4-1/2 with a 1-1/4 in pin hole, centred across the width and 1-1/2 in from its free end.
+- Pin plate 1/2 x 4 x 4-1/2 with a 1-1/4 in pin hole, centered across the width and 1-1/2 in from its free end.
 - Bolt flange 1/2 x 4 x 4-1/2 at 90 deg to it, with **four 7/16 in holes for 3/8 in bolts**: a 1-1/2 in square,
-  centred across the width, the two nearest holes 1 in from the flange's free edge.
+  centered across the width, the two nearest holes 1 in from the flange's free edge.
 - Two 3/8 in gussets, 4 x 4 in right triangles, flush with both side edges. Weld all joints.
 
 ## Change from the SolidWorks files
 
 The upper mounting brackets were switched from 1/2 in to **3/8 in bolts**. The SolidWorks part
 (`cad/Upper_Mounting_Bracket.SLDPRT`) still has 17/32 in holes for 1/2 in bolts. The drawing and the STEP file here
-have the 7/16 in holes. The pattern itself (1-1/2 in square, 1 in from the free edge, centred) was already right.
+have the 7/16 in holes. The pattern itself (1-1/2 in square, 1 in from the free edge, centered) was already right.
 Update the hole size in SolidWorks (Hole Wizard: 3/8 in, normal clearance, or a plain 7/16 in hole) if you edit
 the part there.
 
