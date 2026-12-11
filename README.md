@@ -10,13 +10,14 @@ own.** Pick a height from the ramp or from a handheld remote out on the boat, an
 **[User guide](docs/USER_GUIDE.md)** ·
 **[Hardware](hardware/README.md)**
 
-| The ramp's jack, brackets and controller | The controller PCB |
-|---|---|
-| ![The ramp's motor-side jack with the brackets, coupler and controller installed](hardware/brackets/photos/ramp-installed-overview.jpg) | ![Ramp controller PCB](hardware/pcb/images/controller-pcb.png) |
+<p align="center">
+  <img src="hardware/brackets/photos/ramp-installed-overview.jpg" width="49%" alt="The ramp's jack, brackets, coupler and controller installed">
+  <img src="hardware/pcb/images/controller-pcb.png" width="44%" alt="The ramp controller PCB">
+</p>
 
 ## What's in this project
 
-| | |
+| Part | What you get |
 |---|---|
 | **Firmware** | Arduino sketches for the **ramp controller** (lift motor, water pump, height sensors) and up to 4 **remotes**, talking over LoRa radio. Both run on the off-the-shelf Heltec WiFi LoRa 32 (V3). |
 | **Browser flasher** | [Program a board](https://lkagrifter.github.io/waterski-ramp/) from Chrome or Edge: nothing to install, always the latest build. |
