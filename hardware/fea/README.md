@@ -20,7 +20,7 @@ The upper mounting bracket's result plot isn't here yet: add it to `images/` as 
 
 The load values were read out of the part files' study data and are in the study's units. The result plots are
 in N/m², so they are most likely newtons. Confirm in SOLIDWORKS before quoting them. 5000 on the jack's bracket
-is split 2500 to each deck bracket.
+is split 2500 to each upper mounting bracket.
 
 ## Where the results are
 

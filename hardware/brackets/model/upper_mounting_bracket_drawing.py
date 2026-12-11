@@ -11,7 +11,7 @@ Y_FACE = 0.0   # bolt flange face toward the gussets
 @eng_drawing(out="../drawings/Upper Mounting Bracket.pdf")
 def DWG_WSR_BRK_02():
     part = upper_mounting_bracket()
-    sheet = Sheet("A3", scale=0.5, title="UPPER MOUNTING BRACKET (DECK BRACKET)", part_number="WSR-BRK-02",
+    sheet = Sheet("A3", scale=0.5, title="UPPER MOUNTING BRACKET", part_number="WSR-BRK-02",
                   material="ASTM A36 STEEL", units="in", revision="B", author=inch.AUTHOR,
                   revisions=[("A", "2026-12-04", "AS BUILT: 17/32 HOLES FOR 1/2 BOLTS"),
                              ("B", "2026-12-11", "BOLT HOLES 7/16 FOR 3/8 BOLTS")],

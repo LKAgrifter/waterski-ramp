@@ -11,7 +11,7 @@ hardware/
   cad/
     Ramp Control PCB.step             3D model of the assembled board
     Ramp Control PCB Controller Mount.SLDASM   SolidWorks assembly for the board mount
-  brackets/                         jack brackets (mounting bracket, hinge holder, deck brackets):
+  brackets/                         jack brackets (mounting bracket, hinge holder, upper mounting brackets):
                                       drawings, STEP, SolidWorks files, build notes -> brackets/README.md
   fea/                              SOLIDWORKS Simulation studies of the brackets -> fea/README.md
   coupler/                          3D-printed motor-to-jack shaft coupler: STLs, STEP, print and fit notes,

@@ -7,7 +7,7 @@ jack's top end connects to the deck through two parts the team designed and buil
 |---|---|---|---|
 | **Mounting bracket** (height adjuster mounting bracket, WSR-BRK-01) | 2 (1 per jack) | Bolts to the upper jack's side ear with 5/8 in bolts. Carries the pin sleeve that the deck pin goes through | [Mounting Bracket.pdf](drawings/Mounting%20Bracket.pdf) |
 | **Hinge holder** (pin sleeve, WSR-BRK-03) | 2 (1 per mounting bracket) | 2 in OD x 1-1/4 in ID sleeve welded through the mounting bracket. The jack's top pivot | [Hinge Holder.pdf](drawings/Hinge%20Holder.pdf) |
-| **Upper mounting bracket** (deck bracket, WSR-BRK-02) | 4 (2 per jack, one each side of the sleeve) | Bolts to the deck crossbeam's bottom flange with 3/8 in bolts. Holds the pin | [Upper Mounting Bracket.pdf](drawings/Upper%20Mounting%20Bracket.pdf) |
+| **Upper mounting bracket** (WSR-BRK-02) | 4 (2 per jack, one each side of the sleeve) | Bolts to the deck crossbeam's bottom flange with 3/8 in bolts. Holds the pin | [Upper Mounting Bracket.pdf](drawings/Upper%20Mounting%20Bracket.pdf) |
 
 All three are ASTM A36 steel. The rest of the ramp (base frame, deck, floats, jacks, motor) is existing or
 bought hardware and isn't documented here.
@@ -22,18 +22,18 @@ bought hardware and isn't documented here.
 
 ## On the ramp
 
-![Jack with the mounting bracket and deck brackets installed](photos/ramp-installed-overview.jpg)
+![Jack with the mounting bracket and upper mounting brackets installed](photos/ramp-installed-overview.jpg)
 
-*Motor-side jack on the ramp: the mounting bracket bolted to the upper jack, pinned between the deck brackets
+*Motor-side jack on the ramp: the mounting bracket bolted to the upper jack, pinned between the upper mounting brackets
 under the deck crossbeam (top).*
 
 | Installed, close up | Installed, from the side |
 |---|---|
 | ![Installed bracket close-up](photos/installed-bracket-closeup.jpg) | ![Jack and brackets installed](photos/installed-jack-and-brackets.jpg) |
 
-| Deck brackets bolted to the deck crossbeam |
+| Upper mounting brackets, before they were bolted on |
 |---|
-| ![Upper brackets on the deck crossbeam](photos/upper-brackets-on-deck-crossbeam.jpg) |
+| ![Upper mounting brackets before they were bolted on](photos/upper-brackets-before-install.jpg) |
 
 ## Build photos
 
@@ -62,13 +62,13 @@ deck crossbeam (bottom flange)
               [mounting bracket plate] -- 5/8 in bolts --> upper jack's side ear
 ```
 
-1. **Deck brackets.** Bolt two upper mounting brackets to the deck crossbeam's bottom flange at each jack, pin
+1. **Upper mounting brackets.** Bolt two of them to the deck crossbeam's bottom flange at each jack, pin
    plates facing each other with the mounting bracket's sleeve between them. Each uses four 3/8 in bolts, with
    washers and nuts, through the 1-1/2 in square pattern. Center the pattern on the flange.
 2. **Mounting bracket to jack.** Bolt the mounting bracket's plate to the upper jack's side ear with 5/8 in bolts
    through the plate's two columns of 0.70 in holes (6 per column at 2.2 in pitch). Which holes line up with the
    ear sets where the jack sits on the bracket, so you can move it to change the height range.
-3. **Pin.** Press the split bushing(s) into the hinge holder. Line the sleeve up between the two deck brackets and
+3. **Pin.** Press the split bushing(s) into the hinge holder. Line the sleeve up between the two upper mounting brackets and
    push the 1 in pin through bracket, bushing and bracket. Retain it at both ends (washer and cotter pin, or a
    clevis pin's head).
 
@@ -78,7 +78,7 @@ Measure the bolt lengths on the ramp: they depend on the crossbeam flange and ja
 > bushings, 1 in ID x 1-1/4 in OD (Bailey Hydraulics
 > [split hardened bushing](https://www.baileyhydraulics.com/Split-Hardened-Bushings-1-I-D-1-1-4-O-D-_6/),
 > SKU 153859, 2 in long; also sold 1/2, 1 and 1-1/2 in long). The sleeve is 2-3/4 in long, so a bushing can be
-> stacked with a shorter one or left short of the end. The deck brackets' pin holes are 1-1/4 in, so the 1 in pin
+> stacked with a shorter one or left short of the end. The upper mounting brackets' pin holes are 1-1/4 in, so the 1 in pin
 > is loose in them.
 
 ## Fabrication

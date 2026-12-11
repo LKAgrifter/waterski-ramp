@@ -10,7 +10,7 @@ Mounting bracket ("height adjuster mounting bracket", 2 per ramp, ASTM A36), a w
 Origin: plate's bottom face, centered across the width, at the plate end away from the sleeve.
 X = across, Y = along, Z = up (plate on top, tube hanging below).
 
-Upper mounting bracket (deck bracket, 4 per ramp, ASTM A36): 1/2 in pin plate and 1/2 in bolt flange at 90 deg
+Upper mounting bracket (4 per ramp, ASTM A36): 1/2 in pin plate and 1/2 in bolt flange at 90 deg
 with two 3/8 in gussets. Bolt flange holes changed for 3/8 in bolts (7/16 clearance), 1-1/2 square pattern,
 nearest holes 1 in from the flange's free edge, centered across the width.
 Origin: outside corner where the pin plate's top meets the bolt flange's back. X = across (0 .. 4),
