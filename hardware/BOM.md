@@ -29,9 +29,9 @@ Off-board parts at the ramp. See the [connections table](pcb/README.md#connectio
 |---|---|---|---|---|
 | 1 | Heltec WiFi LoRa 32 (V3) | 915 MHz version (US / AU / NZ / BR) | | |
 | 3 | Relay module (motor power, direction, pump) | **High-level triggered**, switches from 3.3 V; contacts rated for the motor / pump | | |
-| 4 | Magnetic height sensor (4, 4.5, 5, 5.5 ft) | **Normally closed** | | |
+| 4 | Magnetic height sensor (4, 4.5, 5, 5.5 ft) | **Normally closed** |https://www.amazon.com/dp/B085XQLQ3N?th=1|$19.98|
 | 1 | AC current sensor module | Analog output | | |
-| 8 | Push button (UP, DOWN, MENU, BACK/WATER, 4 height buttons) | Momentary, weatherproof | | |
+| 8 | Push button (UP, DOWN, MENU, BACK/WATER, 4 height buttons) | Momentary, weatherproof |https://www.amazon.com/dp/B0811QKG1R|$8.99|
 | 1 | 5 V power supply for the controller | | | |
 | 1 | Weatherproof enclosure | With a breather vent | | |
 | 1 | Fuse or motor thermal cutout | Required ([Safety](../README.md#safety)) | | |
