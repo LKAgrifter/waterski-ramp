@@ -57,7 +57,7 @@ Bracket drawings and build notes: [brackets/README.md](brackets/README.md). Coup
 | Qty | Part | Spec | Where we got it | Price |
 |---|---|---|---|---|
 | 1 | AC gearmotor | 250 W induction gearmotor | | |
-| 2 | Trailer jack | With a side mounting ear | | |
+| 2 | Trailer jack | With a side mounting ear |https://www.myteeproducts.com/dual-speed-trailer-landing-gear-kit-with-external-gearbox.html?attId=135&attVal=82|$608.99|
 | 1 | Motor-to-jack coupler | 3D printed ([coupler](coupler/README.md)) | | |
 | | Steel plate for the mounting brackets | ASTM A36, 1/4 in | | |
 | | Steel plate for the upper mounting brackets | ASTM A36, 1/2 in | | |
