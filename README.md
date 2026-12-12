@@ -25,6 +25,7 @@ own.** Pick a height from the ramp or from a handheld remote out on the boat, an
 | **[Controller PCB](hardware/pcb/README.md)** | KiCad project, Gerbers ready to order, parts list and a connection table for every terminal. |
 | **[Jack brackets](hardware/brackets/README.md)** | Fabrication drawings, STEP and SolidWorks files, install steps, build photos and FEA. |
 | **[Motor coupler](hardware/coupler/README.md)** | The 3D-printed link from the motor to the jack: print files and analysis. |
+| **[Capstone](capstone/README.md)** | Our OSU senior capstone poster: test results, FEA and radio range. |
 
 ## Build your own
 
@@ -98,6 +99,7 @@ firmware/
 flasher/          browser flasher page (published to GitHub Pages by the build)
 hardware/         pcb/, brackets/ (with fea/), coupler/: see hardware/README.md
 docs/             USER_GUIDE.md, DEVELOPMENT.md, ARDUINO_IDE_SETUP.md
+capstone/         class deliverables: the final poster (PDF, PowerPoint)
 tests/host/       PC tests of the firmware logic (see tests/host/README.md)
 .github/          automatic build: runs the tests, compiles both sketches, publishes the flasher
 ```
