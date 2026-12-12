@@ -3,7 +3,7 @@
 [![Firmware build](https://github.com/LKAgrifter/waterski-ramp/actions/workflows/firmware.yml/badge.svg)](https://github.com/LKAgrifter/waterski-ramp/actions/workflows/firmware.yml)
 
 **An open-source motorized waterski jump ramp: the software _and_ the hardware, documented so you can build your
-own. Use our controller with custom brackets, or clone ours!** Pick a height from the ramp or from a handheld remote out on the boat, and the ramp drives itself there.
+own. Pair our control system with your hardware, or build brackets using our plans!** Pick a height from the ramp or from a handheld remote out on the boat, and the ramp drives itself there.
 
 **[Flash the firmware](https://lkagrifter.github.io/waterski-ramp/)** ·
 **[Try the simulator](https://lkagrifter.github.io/waterski-ramp-sim/)** ·
