@@ -88,7 +88,9 @@
           <option value="1">Shore (sleeps, timer)</option>
         </select>
       </div>
-      <p style="font-size:.92rem">Each remote needs its own ID. Both can be changed on the remote later.</p>
+      <p style="font-size:.92rem"><strong>Boat:</strong> the water stays on while this remote is on and connected.
+        <strong>Shore:</strong> for a remote that sleeps between uses; each water tap adds an hour, like the ramp's button.
+        Each remote needs its own ID.</p>
       <p class="needs-phrase" data-needs-phrase>Type a bind phrase first.</p>
       <esp-web-install-button id="install-remote" data-manifest="manifest-remote.json" hidden>
         <button slot="activate">Install remote firmware</button>
@@ -110,9 +112,13 @@
 
   <h2>Steps</h2>
   <ol>
+    <li>Type the bind phrase and pick the radio region and channel (the same for every board).</li>
     <li>Plug the board in with a USB-C <em>data</em> cable, click its install button and pick the port.</li>
     <li>Wait about a minute, then unplug.</li>
-    <li>Flash every board with the same version and phrase, then check each NETWORK page shows the same <code>Bind:</code> code.</li>
+    <li><strong>Remotes</strong> take their ID and type on their first start. To change them later on the remote, hold
+      UP + DOWN for 2 s: NETWORK page (ID) or WATER page (type).</li>
+    <li>Flash the ramp and every remote from the same version, then check each NETWORK page shows the same
+      <code>Bind:</code> code. "Bad key" means a board has a different phrase; "Old firmware heard" means one needs updating.</li>
   </ol>
 
   <div class="warn">
