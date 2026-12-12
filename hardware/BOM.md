@@ -6,7 +6,7 @@ price, if you like) into each row.
 **Contents:** [Controller PCB](#controller-pcb) · [Controller electronics](#controller-electronics) ·
 [Remotes](#remotes) · [Lift and brackets](#lift-and-brackets) · [Fasteners](#fasteners)
 
-## Controller PCB
+## PCB (1 for controller + 1 per remote)
 
 Board details, files and ordering: [pcb/README.md](pcb/README.md). KiCad's BOM:
 [`Ramp Control PCB.csv`](pcb/Ramp%20Control%20PCB.csv).
