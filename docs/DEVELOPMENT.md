@@ -10,7 +10,22 @@ Read this before changing behaviour. Settings are named constants near the top o
   buttons and OLED menu, and is the single source of truth for everything.
 - **Remotes** (`firmware/Ramp_Remote`, up to 4): same board, buttons and menu layout. A remote never decides
   anything: it sends requests and shows what the ramp reports.
-- **Radio:** LoRa point-to-multipoint, 915 MHz, SF8, 125 kHz, CR 4/6, 21 dBm.
+- **Radio:** LoRa point-to-multipoint, 915 MHz, SF10, 500 kHz, CR 4/6, 21 dBm (see [FCC](#fcc)).
+
+### FCC
+
+The radio uses one fixed channel (915.0 MHz), so under FCC Part 15.247 it counts as a digitally modulated (DTS)
+transmitter, which must have a 6 dB bandwidth of at least 500 kHz, at most 30 dBm conducted, and at most 8 dBm in
+any 3 kHz. Hence **500 kHz bandwidth**: a fixed-channel LoRa link at 125 or 250 kHz only qualifies if it hops
+(at least 50 channels for 125 kHz) or drops to Part 15.249's low power (about -1 dBm), which would kill the range.
+
+- SF10 at 500 kHz has the same 2.048 ms symbol time as the old SF8 at 125 kHz and about 1 dB less link budget
+  (sensitivity roughly -126 vs -127 dBm), with shorter packets.
+- 21 dBm over ~500 kHz is about -1 dBm per 3 kHz, well under the 8 dBm limit. Keep `TX_OUTPUT_POWER` at or below
+  22 dBm (the SX1262's maximum) and antenna gain at or below 6 dBi.
+- Changing bandwidth, spreading factor, frequency or power changes compliance: check this section first.
+- Home-built units for your own use (up to 5, not sold) don't need FCC authorization but must meet these limits
+  (47 CFR 15.23). Selling units needs FCC equipment authorization (testing at an accredited lab), even with these settings.
 
 ### Radio protocol (`LORA_Coms_Ramp.ino` / `LORA_Coms_Remote.ino`)
 
@@ -23,9 +38,8 @@ Read this before changing behaviour. Settings are named constants near the top o
   (RFC 8439) with the tag cut to 4 bytes, key = SHA-256(`"waterski-ramp/bind/v1:"` + bind phrase). On the air:
   `[sender 1][frame counter 4][encrypted payload][tag 4]`. The structs are only the in-memory form: telemetry is
   packed into 9 bytes, a command into 5 (layout at the top of `LORA_Coms_*.ino`; `packetId`, `remoteId` and
-  `txCounter` come from the sender byte and frame counter instead). Airtime at SF8/125 kHz: telemetry ~103 ms (was
-  ~115 ms unencrypted), a command ~91 ms (was ~78 ms), so a command still fits in the ~147 ms quiet gap after a
-  telemetry packet.
+  `txCounter` come from the sender byte and frame counter instead). Airtime at SF10/500 kHz: telemetry ~91 ms, a command ~78 ms, so a command fits in the ~159 ms
+  quiet gap after a telemetry packet. (At the old SF8/125 kHz they were ~103 ms and ~91 ms.)
 - **Frame counters never repeat** (so no nonce is reused): each unit counts its packets, and reserves blocks of 4096
   in Preferences (`RadioFcnt`), so a reboot starts at the next unused block.
 - **No replays:** a receiver only takes a frame counter higher than the last one from that sender (forgotten after

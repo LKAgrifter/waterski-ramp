@@ -19,5 +19,6 @@ Highlights:
 - **Height change:** the ramp raised 6 in in 66 s, about 95% less time than adjusting it by hand.
 - **Fault detection:** every safety check passed in hardware-in-the-loop simulation and on the real hardware.
 - **LoRa range:** SF8 at 125 kHz gives a 9 dB SNR margin across the lake, with a 4 Hz link for up to 4 remotes.
+  (Measured at SF8/125 kHz. The firmware now uses SF10/500 kHz for FCC compliance, about 1 dB less link budget.)
 
 The satellite photo under the LoRa range map is Google Earth imagery (Imagery © Google), blurred in this public copy.

@@ -16,9 +16,9 @@ static SSD1306Wire  display(0x3c, 500000, SDA_OLED, SCL_OLED, GEOMETRY_128_64, R
 // Set your frequency: 915E6 (North America), 868E6 (Europe), 433E6 (Asia)
 #define RF_FREQUENCY            915000000 
 #define TX_OUTPUT_POWER         21        // dBm
-#define LORA_BANDWIDTH          0         // [0: 125 kHz, 1: 250 kHz, 2: 500 kHz]
-#define LORA_SPREADING_FACTOR   8         // [SF7..SF12] //change to 8
-#define LORA_CODINGRATE         2         // [1: 4/5, 2: 4/6, etc.] //change to 2
+#define LORA_BANDWIDTH          2         // [0: 125 kHz, 1: 250 kHz, 2: 500 kHz] 500 kHz: FCC 15.247 needs >= 500 kHz for a fixed channel (see DEVELOPMENT.md "FCC")
+#define LORA_SPREADING_FACTOR   10        // [SF7..SF12] SF10 at 500 kHz = same symbol time and about the same range as SF8 at 125 kHz
+#define LORA_CODINGRATE         2         // [1: 4/5, 2: 4/6, etc.]
 #define LORA_PREAMBLE_LENGTH    8
 #define LORA_SYMBOL_TIMEOUT     0
 #define LORA_FIX_LENGTH_PAYLOAD_ON false
