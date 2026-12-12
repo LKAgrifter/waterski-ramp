@@ -114,4 +114,4 @@ substitute for hardware safety**: fit a fuse or motor thermal cutout, and a way 
 
 ## License
 
-To be decided.
+To be decided. Third-party code in the firmware builds is credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

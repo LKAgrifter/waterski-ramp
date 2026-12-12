@@ -20,4 +20,4 @@ Highlights:
 - **Fault detection:** every safety check passed in hardware-in-the-loop simulation and on the real hardware.
 - **LoRa range:** SF8 at 125 kHz gives a 9 dB SNR margin across the lake, with a 4 Hz link for up to 4 remotes.
 
-The satellite photo under the LoRa range map is blurred in this public copy.
+The satellite photo under the LoRa range map is Google Earth imagery (Imagery © Google), blurred in this public copy.
