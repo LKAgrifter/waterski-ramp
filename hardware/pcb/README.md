@@ -33,7 +33,7 @@ carries four height-indicator LEDs. Through-hole terminals and hand-solder 0805 
 | 4 | LED, 0805 | LED_0805 | D1-D4 |
 
 The KiCad BOM is [`Ramp Control PCB.csv`](Ramp%20Control%20PCB.csv). Off-board parts (relay modules, sensors,
-buttons) are listed in the [hardware overview](../README.md#other-parts).
+buttons) and where we got everything are in the [bill of materials](../BOM.md).
 
 ## Connections
 

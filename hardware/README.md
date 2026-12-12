@@ -27,7 +27,8 @@ jack --> mounting bracket --> 1 in pin --> upper mounting brackets --> deck cros
 
 ## Other parts
 
-Bought parts the design uses. Pick ratings to suit your motor and supply.
+Bought parts the design uses. Pick ratings to suit your motor and supply. The full shopping list, with where we got
+each part, is the **[bill of materials](BOM.md)**.
 
 | Part | Qty | Notes |
 |---|---|---|
@@ -45,6 +46,7 @@ Bought parts the design uses. Pick ratings to suit your motor and supply.
 
 ```
 hardware/
+  BOM.md      bill of materials: every part, with where we got it
   pcb/        controller PCB: KiCad project, gerbers/, 3d/ STEP, mount/
   brackets/   jack brackets: drawings/ (PDF), step/, cad/ (SolidWorks), model/ (source), photos/, fea/
   coupler/    motor coupler: stl/, step/, cad/ (Fusion), analysis/
