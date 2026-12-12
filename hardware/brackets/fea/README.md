@@ -1,41 +1,41 @@
 # Jack bracket FEA
 
-The team checked the as-built [jack brackets](../README.md) with SOLIDWORKS Simulation:
-linear static studies, iterative solver, every body ASTM A36 steel (yield 250 MPa).
+The team checked both as-built [jack brackets](../README.md) with SOLIDWORKS Simulation (linear static, ASTM A36,
+yield 250 MPa) under a combined worst case:
 
-![Main mounting bracket, von Mises stress](images/mounting-bracket-von-mises.png)
+- **5,000 lb compressive load:** the ramp's dead weight plus five skiers jumping at once.
+- **150 lb lateral side force:** frame twist from a simulated boat wake.
 
-*Main mounting bracket under side loading: peak von Mises about 42 MPa (4.21e7 N/m²) against A36's 250 MPa
-yield, a factor of safety of about 6. Deformation is exaggerated in the plot.*
+| Bracket | Peak von Mises | Factor of safety (yield) |
+|---|---|---|
+| Upper mounting bracket | 41 MPa | **6.1** |
+| Mounting bracket | 50 MPa | **5.0** |
 
-The upper mounting bracket's result plot isn't here yet: add it to `images/` as `upper-mounting-bracket-von-mises.png`.
+Peak stress on both parts is at the pin hole. Both have ample margin against yielding.
+
+| Upper mounting bracket | Mounting bracket |
+|---|---|
+| ![Upper mounting bracket, von Mises stress](images/upper-mounting-bracket-von-mises.jpg) | ![Mounting bracket, von Mises stress](images/mounting-bracket-von-mises.jpg) |
+
+*Deformation exaggerated. Plots in N/m².*
 
 ## Studies
 
-| Study | Model | Fixtures | Loads |
+| Study | Model | Fixtures | Loads (lb) |
 |---|---|---|---|
-| Mounting bracket | `Mounting Bracket Redesign.SLDPRT`, Static 1 (plate + tube body and sleeve body) | Fixed hinge on the sleeve; on flat faces | Force-1: 5000; Force-2: 150 (side load) |
-| Upper mounting bracket | `Upper_Mounting_Bracket.SLDPRT`, Static 1 | Fixed (bolt flange) | Bearing load 2500 on the pin hole; Force-1: 2500; Force-2: 150 |
-| Bracket assembly | [`FEA Assy - Redesign.SLDASM`](FEA%20Assy%20-%20Redesign.SLDASM), Static 1: one mounting bracket and two upper brackets | Fixed; on flat faces | Pin connector through the sleeve and both pin holes; Force-1: 5000; Force-2: 200 |
+| Mounting bracket | `Mounting Bracket Redesign.SLDPRT`, Static 1 | Fixed hinge on the sleeve; flat faces | 5,000 compressive; 150 lateral |
+| Upper mounting bracket | `Upper_Mounting_Bracket.SLDPRT`, Static 1 | Fixed bolt flange | 2,500 bearing on the pin hole (half of 5,000); 150 lateral |
+| Bracket assembly | [`FEA Assy - Redesign.SLDASM`](FEA%20Assy%20-%20Redesign.SLDASM), Static 1 | Fixed; flat faces | Pin connector through the sleeve and both pin holes; 5,000; 200 lateral |
 
-The load values were read out of the part files' study data and are in the study's units. The result plots are
-in N/m², so they are most likely newtons. Confirm in SOLIDWORKS before quoting them. 5000 on the jack's bracket
-is split 2500 to each upper mounting bracket.
+The welds were checked by test rather than FEA: a welded coupon loaded in a 75-ton press. The first sample's welds
+failed before the steel; in the final test the welds held past the stock's yield
+([photos](../README.md#fabrication)).
 
-## Where the results are
+## Files and rerunning
 
-The SOLIDWORKS result files are too big for GitHub: the assembly study's `.CWR` is about 2.2 GB, the two part
-studies 56 MB and 89 MB. They're in the team OneDrive, `Waterski Team CAD/Mounting Bracket FEA Comparison/
-12-4-26 - Brackets - As Built/`, next to the part files. The studies are saved in the part and assembly files
-themselves, so opening those (from `../cad/` plus the assembly here) and running each study rebuilds
-the results.
+The studies are saved in the part and assembly files (`../cad/` and the assembly here). The result files are too
+big for GitHub (the assembly's `.CWR` is about 2.2 GB) and stay in the team OneDrive. To rerun: copy the three
+`.SLDPRT` files from `../cad/` next to the assembly, open it and run each study.
 
-The assembly looks for its parts next to it: copy the three `.SLDPRT` files from `../cad/` into this
-folder (or point SOLIDWORKS at them when it asks) before opening it.
-
-The study geometry predates the switch to 3/8 in bolts on the upper brackets (it has 17/32 holes). The 7/16 holes
-leave more plate round each bolt, but the bearing stress on the smaller bolts and hole walls goes up. Rerun the
-upper bracket study with the updated holes, and check the 3/8 in bolts in shear and bearing.
-
-To add more results here, export each plot as an image (right-click the plot > Save As) or a study report
-(Simulation > Report) into `images/`, and add a row above.
+The study geometry predates the switch to 3/8 in bolts on the upper brackets (it has 17/32 holes). Rerun the upper
+bracket study with the 7/16 holes, and check the 3/8 in bolts in shear and bearing.

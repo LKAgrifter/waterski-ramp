@@ -76,9 +76,9 @@ Build from the PDF drawings in [`drawings/`](drawings/); they carry every dimens
   centered across the width, the two nearest holes 1 in from the flange's free edge.
 - Two 3/8 in gussets, 4 x 4 in right triangles, flush with both side edges. Weld all joints.
 
-| Tube in the press | Sleeve hole in the tube | Plate and slot on the tube | Plate welded to the tube |
+| Weld coupon test, 75-ton press | Sleeve hole in the tube | Plate and slot on the tube | Plate welded to the tube |
 |---|---|---|---|
-| ![](photos/tube-in-press.jpg) | ![](photos/sleeve-hole-in-tube.jpg) | ![](photos/plate-slot-on-tube.jpg) | ![](photos/plate-welded-to-tube.jpg) |
+| ![](photos/weld-coupon-test.jpg) | ![](photos/sleeve-hole-in-tube.jpg) | ![](photos/plate-slot-on-tube.jpg) | ![](photos/plate-welded-to-tube.jpg) |
 
 | Pin plate and flange welded | Weld at the corner | Before the gussets | Gussets welded |
 |---|---|---|---|
@@ -86,8 +86,9 @@ Build from the PDF drawings in [`drawings/`](drawings/); they carry every dimens
 
 ## Design notes
 
-- **Strength:** SOLIDWORKS Simulation puts the mounting bracket's peak stress at about 42 MPa, a factor of safety
-  of about 6 on A36 yield. Studies, loads and plots: [`fea/`](fea/README.md).
+- **Strength:** under 5,000 lb plus a 150 lb side load, SOLIDWORKS Simulation gives a factor of safety on yield of
+  **5.0** for the mounting bracket and **6.1** for the upper mounting bracket. A weld coupon test in a 75-ton press
+  confirmed the welds hold past the steel's yield. Details: [`fea/`](fea/README.md).
 - **3/8 in bolts on the upper mounting brackets.** They were switched from 1/2 in bolts. The drawing and STEP have
   the 7/16 in holes; the SolidWorks part (`cad/Upper_Mounting_Bracket.SLDPRT`) still has 17/32 in holes. Update the
   hole size there (or use a plain 7/16 in hole) if you edit it in SolidWorks.
