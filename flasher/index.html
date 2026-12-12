@@ -145,8 +145,8 @@
     <a href="REPO_URL">Source and guides</a> &middot;
     <a href="REPO_URL/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></p>
 </main>
-<script src="no-erase.js"></script>
-<script src="bind.js"></script>
+<script src="no-erase.js?v=dev"></script>
+<script src="bind.js?v=dev"></script>
 <script>
   // Bind phrase: build the installers' manifests with the phrase block added (bind.js)
   (function () {
@@ -154,6 +154,7 @@
     const buttons = ['remote', 'ramp'].map(k => document.getElementById('install-' + k));
     const remoteId = document.getElementById('remoteId'), remoteType = document.getElementById('remoteType');
     const region = document.getElementById('region'), channel = document.getElementById('channel');
+    if (!RampBind.REGIONS) { msg.textContent = 'This page is out of date in your browser: reload it (Ctrl+F5).'; msg.classList.add('err'); return; }
     RampBind.REGIONS.forEach((r, i) => region.add(new Option(r.name, i)));
     function fillChannels() {
       const r = RampBind.REGIONS[+region.value];

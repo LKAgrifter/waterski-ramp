@@ -93,7 +93,7 @@
   const cache = {};
   async function fetchBytes(url) {
     if (!cache[url]) {
-      cache[url] = fetch(url).then(r => {
+      cache[url] = fetch(url, { cache: 'no-cache' }).then(r => {   // Always this release's files, never a cached older one
         if (!r.ok) throw new Error('Could not download ' + url + ' (' + r.status + ')');
         return r.arrayBuffer();
       });
@@ -106,9 +106,14 @@
     const base = new URL(manifestUrl, location.href);
     const manifest = JSON.parse(new TextDecoder().decode(await fetchBytes(base.href)));
     for (const build of manifest.builds) {
-      const parts = build.parts.map(p => ({ path: new URL(p.path, base).href, offset: p.offset }));
-      const table = parts.find(p => /partitions\.bin$/.test(p.path));
-      const app = parts.find(p => /firmware\.bin$/.test(p.path));
+      // ?v=<version> so the installer can't use an older release's files from the browser cache
+      const parts = build.parts.map(p => {
+        const u = new URL(p.path, base);
+        u.searchParams.set('v', manifest.version || 'dev');
+        return { path: u.href, offset: p.offset };
+      });
+      const table = parts.find(p => /partitions\.bin$/.test(new URL(p.path).pathname));
+      const app = parts.find(p => /firmware\.bin$/.test(new URL(p.path).pathname));
       if (!table || !app) throw new Error('Manifest is missing partitions.bin or firmware.bin');
       const part = appPartition(await fetchBytes(table.path));
       const appBytes = (await fetchBytes(app.path)).byteLength;

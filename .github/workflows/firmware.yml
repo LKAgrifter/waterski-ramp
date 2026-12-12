@@ -94,6 +94,7 @@ jobs:
             sed -i "s/\"version\": \"dev\"/\"version\": \"$VERSION\"/" "site/manifest-$u.json"
           done
           sed -i "s|REPO_URL|${{ github.server_url }}/${{ github.repository }}|" site/index.html
+          sed -i "s|?v=dev|?v=${GITHUB_SHA::8}|g" site/index.html   # New script URLs each build: browsers can't mix in an old bind.js
           printf '{"version":"%s","date":"%s"}\n' "$VERSION" "$DATE" > site/version.json
           (cd site/firmware && zip -r "../../firmware-$VERSION.zip" .)
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
