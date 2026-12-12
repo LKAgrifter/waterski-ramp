@@ -494,8 +494,12 @@ void buildNetworkLines()
         }
     }
 
-    const char *bw[3] = {"125", "250", "500"};
-    addLine("%.0fMHz SF%d BW%s", RF_FREQUENCY / 1000000.0f, LORA_SPREADING_FACTOR, bw[LORA_BANDWIDTH]);
+    char radioText[24];
+    radioSettingsText(radioText, sizeof(radioText));
+    addLine("%s", radioText);
+    addLine("SF%u BW%s %ddBm", RADIO_REGIONS[radioRegion].spreadingFactor,
+            radioBandwidthText(RADIO_REGIONS[radioRegion].bandwidth), RADIO_REGIONS[radioRegion].powerDbm);
+    addLine("(set by the web flasher)");
 }
 
 void drawNetworkScreen()

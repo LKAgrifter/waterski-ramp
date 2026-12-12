@@ -66,9 +66,9 @@ Up to **4 remotes** can talk to one ramp.
    - **TIMER**: for a remote that sleeps between presses (e.g. a solar shore remote). BACK sets a timer the same
      way as at the ramp: each tap adds 1 hour (up to 12), the tap after 12 h turns it off, hold BACK 1 s = off.
 
-The radio settings (frequency 915 MHz, SF10, 500 kHz, coding rate 4/6) must match on every unit, so flash the
-ramp and every remote with the same release. They're at the top of both main sketches. 915 MHz is for North
-America; Europe uses 868 MHz.
+The **radio region and channel** are picked in the web flasher (default US/Canada, 915.0 MHz; Australia, New Zealand
+and Brazil also supported) and must match on every board: see the [user guide](docs/USER_GUIDE.md#setup-and-maintenance).
+Europe and the UK aren't supported yet.
 
 ## Changing the code
 

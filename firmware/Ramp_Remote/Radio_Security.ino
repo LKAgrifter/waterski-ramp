@@ -45,9 +45,12 @@
 constexpr uint8_t  RS_BIND_MAX = 64;           // Longest phrase
 constexpr uint32_t RS_BIND_BLOCK = 4096;       // The web flasher writes the phrase in the last 4 KB of the app partition
 constexpr uint32_t RS_FCNT_BLOCK = 4096;       // Frame counters reserved in flash at a time (one flash write per block)
-// The block: "WSRBIND1", phrase length, phrase, remote ID (0 = not set), water mode (0 BOAT, 1 TIMER, 0xFF = not set),
-// flash number (4 bytes, random per flash, never 0), CRC-32 of everything from the length byte to the flash number.
-const char RS_BIND_MAGIC[9] = "WSRBIND1";
+// The block: "WSRBIND2", phrase length, phrase, remote ID (0 = not set), water mode (0 BOAT, 1 TIMER, 0xFF = not set),
+// radio region and channel (Radio_Region.ino, 0xFF = not set), flash number (4 bytes, random per flash, never 0),
+// CRC-32 of everything from the length byte to the flash number.
+// "WSRBIND1" blocks (older flasher) are the same without the region and channel bytes, and are still read.
+const char RS_BIND_MAGIC[9] = "WSRBIND2";
+const char RS_BIND_MAGIC_V1[9] = "WSRBIND1";
 const char RS_KEY_PREFIX[] = "waterski-ramp/bind/v1:";
 
 uint8_t  rsKey[32];               // The radio key (from the phrase)
@@ -370,23 +373,27 @@ bool rsReadFlashedPhrase(char *out)
   if (part == nullptr || part->size < RS_BIND_BLOCK)
     return false;
 
-  uint8_t buf[8 + 1 + RS_BIND_MAX + 6 + 4];
+  uint8_t buf[8 + 1 + RS_BIND_MAX + 8 + 4];
   if (esp_partition_read(part, part->size - RS_BIND_BLOCK, buf, sizeof(buf)) != ESP_OK)
     return false;
-  if (memcmp(buf, RS_BIND_MAGIC, 8) != 0)
+  bool v2 = memcmp(buf, RS_BIND_MAGIC, 8) == 0;
+  if (!v2 && memcmp(buf, RS_BIND_MAGIC_V1, 8) != 0)
     return false;
 
   uint8_t n = buf[8];
   if (n == 0 || n > RS_BIND_MAX)
     return false;
-  if (rsCrc32(buf + 8, 1 + n + 6) != rsLe32(buf + 15 + n))
+  uint8_t settings = v2 ? 8 : 6;   // Remote ID, water mode, [region, channel,] flash number
+  if (rsCrc32(buf + 8, 1 + n + settings) != rsLe32(buf + 9 + n + settings))
     return false;
 
   memcpy(out, buf + 9, n);
   out[n] = '\0';
   rsFlashRemoteId = buf[9 + n];
   rsFlashWaterMode = buf[10 + n];
-  rsFlashId = rsLe32(buf + 11 + n);
+  rsFlashRegion = v2 ? buf[11 + n] : 0xFF;
+  rsFlashChannel = v2 ? buf[12 + n] : 0xFF;
+  rsFlashId = rsLe32(buf + 9 + n + settings - 4);
   return true;
 }
 
@@ -407,9 +414,19 @@ void radioSecurityBegin()
   rsFlashRemoteId = 0;
   rsFlashWaterMode = 0xFF;
   rsFlashId = 0;
+  rsFlashRegion = 0xFF;
+  rsFlashChannel = 0xFF;
 
   if (strlen(BIND_PHRASE) > 0)
   {
+    // A phrase in bind_phrase.h wins, but a web-flashed block still sets the radio region / channel (not the remote's
+    // ID / type: those stay as saved).
+    if (rsReadFlashedPhrase(phrase))
+    {
+      rsFlashRemoteId = 0;
+      rsFlashWaterMode = 0xFF;
+      rsFlashId = 0;
+    }
     strncpy(phrase, BIND_PHRASE, RS_BIND_MAX);
     phrase[RS_BIND_MAX] = '\0';
     rsBindSource = 2;

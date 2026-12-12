@@ -13,11 +13,29 @@ Preferences prefs;
 static SSD1306Wire  display(0x3c, 500000, SDA_OLED, SCL_OLED, GEOMETRY_128_64, RST_OLED); // addr , freq , i2c group , resolution , rst
 
 /// --- LoRa Radio Configuration ---
-// Set your frequency: 915E6 (North America), 868E6 (Europe), 433E6 (Asia)
-#define RF_FREQUENCY            915000000 
-#define TX_OUTPUT_POWER         21        // dBm
-#define LORA_BANDWIDTH          2         // [0: 125 kHz, 1: 250 kHz, 2: 500 kHz] 500 kHz: FCC 15.247 needs >= 500 kHz for a fixed channel (see DEVELOPMENT.md "FCC")
-#define LORA_SPREADING_FACTOR   10        // [SF7..SF12] SF10 at 500 kHz = same symbol time and about the same range as SF8 at 125 kHz
+// The region and channel are picked in the web flasher (Radio_Region.ino), so one firmware works in every supported
+// region. There is no menu for them. Each region's LoRa settings are picked to be legal for licence-exempt use there
+// (docs/DEVELOPMENT.md "Radio regions"). Every unit (ramp and remotes) must use the same region and channel.
+// Same table in both sketches.
+struct RadioRegionInfo {
+  const char *name;
+  uint32_t firstHz;          // Centre frequency of channel 0
+  uint32_t stepHz;           // Channel spacing
+  uint8_t  channels;         // Number of channels
+  uint8_t  defaultChannel;
+  uint8_t  bandwidth;        // [0: 125 kHz, 1: 250 kHz, 2: 500 kHz]
+  uint8_t  spreadingFactor;  // [SF7..SF12]
+  int8_t   powerDbm;         // Transmit power (the SX1262 tops out at 22 dBm)
+};
+const RadioRegionInfo RADIO_REGIONS[] = {
+  // US / Canada: 902-928 MHz, FCC 15.247 / RSS-247. A fixed channel needs >= 500 kHz. 902.5..927.5 MHz, default 915.0
+  { "US/CA",    902500000, 500000, 51, 25, 2, 10, 22 },
+  // Australia / New Zealand / Brazil: 915-928 MHz. 920.0..927.0 MHz (well clear of 915), default 923.0
+  { "AU/NZ/BR", 920000000, 500000, 15,  6, 2, 10, 22 },
+};
+constexpr uint8_t RADIO_REGION_COUNT = sizeof(RADIO_REGIONS) / sizeof(RADIO_REGIONS[0]);
+uint8_t radioRegion  = 0;    // Index into RADIO_REGIONS, from the web flasher. 0 = US/CA
+uint8_t radioChannel = 25;   // Channel within that region. 25 = 915.0 MHz
 #define LORA_CODINGRATE         2         // [1: 4/5, 2: 4/6, etc.]
 #define LORA_PREAMBLE_LENGTH    8
 #define LORA_SYMBOL_TIMEOUT     0
@@ -31,7 +49,9 @@ constexpr uint8_t RS_SENDER_RAMP   = 0xA1;   // Sender byte of the ramp's packet
 constexpr uint8_t RS_SENDER_REMOTE = 0xB0;   // Sender byte of a remote's packets = this + its ID (0xB1..0xB4)
 uint8_t  rsFlashRemoteId = 0;                // Remote ID picked in the web flasher (0 = not set)
 uint8_t  rsFlashWaterMode = 0xFF;            // Remote type picked there: 0 BOAT, 1 TIMER (0xFF = not set)
-uint32_t rsFlashId = 0;                      // That flash's number (0 = not web-flashed). The ramp ignores all three.
+uint32_t rsFlashId = 0;                      // That flash's number (0 = not web-flashed). The ramp ignores these three.
+uint8_t  rsFlashRegion = 0xFF;               // Radio region picked in the web flasher (0xFF = not set: US/CA)
+uint8_t  rsFlashChannel = 0xFF;              // Radio channel picked there (0xFF = not set: the region's default)
 
 // Radio Events Callbacks
 static RadioEvents_t RadioEvents;
@@ -479,12 +499,10 @@ void setup() {
   RadioEvents.RxTimeout = OnRxTimeout;
   RadioEvents.RxError   = OnRxError;
   
+  loadRadioSettings();    // Region + channel from the web flasher's block (US/CA, 915.0 MHz if none). Must come
+                          // before Radio.Init: the radio is only started once its settings are known.
   Radio.Init(&RadioEvents);
-  Radio.SetChannel(RF_FREQUENCY);
-  Radio.SetTxConfig(MODEM_LORA, TX_OUTPUT_POWER, 0, LORA_BANDWIDTH,
-                    LORA_SPREADING_FACTOR, LORA_CODINGRATE,
-                    LORA_PREAMBLE_LENGTH, LORA_FIX_LENGTH_PAYLOAD_ON,
-                    true, 0, 0, LORA_IQ_INVERSION_ON, 3000);
+  applyRadioSettings();
   
   // Put radio into listening mode
   Radio.Rx(0);

@@ -103,7 +103,7 @@ The counters are saved, so they survive power cuts and firmware updates. Only er
 
 ![Ramp NETWORK page (top of the list)](images/user-guide/ramp-network.png)
 
-A scrolling list of radio statistics: how many remotes are online, the bind code ("Bind: 3F2A", see Setup below), signal strength, packets received and lost, packets refused, and one line per remote (R1 to R4) with its signal and when it was last heard.
+A scrolling list of radio statistics: how many remotes are online, the bind code ("Bind: 3F2A", see Setup below), signal strength, packets received and lost, packets refused, and one line per remote (R1 to R4) with its signal and when it was last heard. The end of the list shows the radio region and channel (set by the web flasher, see **Radio region and channel** under Setup).
 
 ## Remote, page by page
 
@@ -219,6 +219,15 @@ Hold MENU 0.5 s on any page to go to the next one.
 - "Bind: NONE (open)" means the board has no phrase: it only talks to other boards without one, and anyone could control it. Reflash it with the phrase.
 - "Bad key" counts packets from a board with a different phrase.
 - "Old firmware heard" means a board still runs older, unencrypted firmware. Reflash it: old and new firmware can't talk to each other.
+
+**Radio region and channel.** Pick them in the web flasher, next to the bind phrase, and use the **same ones for every board** (ramp and remotes): boards on different regions or channels can't hear each other. There's no menu for them on the boards; to change them, re-flash every board. A board flashed without them (or from the Arduino IDE without a web flash) uses **US/CA, 915.0 MHz**. The NETWORK page shows what a board is using.
+
+| Region | Channels | LoRa settings |
+|---|---|---|
+| US/CA (default) | 902.5 to 927.5 MHz, 0.5 MHz steps (default 915.0) | SF10, 500 kHz, 22 dBm |
+| AU/NZ/BR | 920.0 to 927.0 MHz, 0.5 MHz steps (default 923.0) | SF10, 500 kHz, 22 dBm |
+
+Each region's settings are chosen to be legal for licence-exempt, personal use there. Use the stock antenna or one of at most 6 dBi. Europe, the UK and other regions aren't supported yet (they need different hardware and rules). Selling boards needs radio certification in each country.
 
 **Each remote needs its own ID (1 to 4)** and a type: Boat (BOAT water mode, for the boat remote) or Shore (TIMER water mode, for a sleeping shore remote). Pick both in the web flasher before flashing a remote; it takes them on its first start after flashing. To change them later on the remote: NETWORK page, hold UP + DOWN for 2 seconds to step the ID 1 → 2 → 3 → 4 → 1; WATER page, hold UP + DOWN for 2 seconds to switch BOAT / TIMER. Pick an ID no other remote uses; the ramp's NETWORK page lists R1 to R4. Both are saved and kept when the remote is updated from the Arduino IDE; a web flash sets them to what you picked in the flasher.
 

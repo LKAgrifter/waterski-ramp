@@ -67,6 +67,8 @@ TESTCASES = [
     ('one_remote_ramp',          'one_remote.cpp',              'ramp',       [], False),
     ('one_remote_multi',         'one_remote.cpp',              'ramp_multi_remote', ['MULTI'], False),
     ('one_remote_remote',        'one_remote.cpp',              'remote',     ['REMOTE'], False),
+    ('radio_region_ramp',        'radio_region.cpp',            'ramp',       [], False),
+    ('radio_region_remote',      'radio_region.cpp',            'remote',     ['REMOTE'], False),
     ('radio_security_ramp',      'radio_security.cpp',          'ramp',       [], False),
     ('radio_security_remote',    'radio_security.cpp',          'remote',     ['REMOTE'], False),
     ('water_led_ramp',           'water_led.cpp',               'ramp',       [], False),
@@ -198,6 +200,11 @@ def main():
     b2 = open(os.path.join(FW, 'Ramp_Remote', 'Boot_Animation.ino')).read()
     if b1 != b2:
         print(color('  Boot_Animation.ino differs between Ramp_Control and Ramp_Remote - they must be identical copies.', '31'))
+        failed += 1
+    r1 = open(os.path.join(FW, 'Ramp_Control', 'Radio_Region.ino')).read()
+    r2 = open(os.path.join(FW, 'Ramp_Remote', 'Radio_Region.ino')).read()
+    if r1 != r2:
+        print(color('  Radio_Region.ino differs between Ramp_Control and Ramp_Remote - they must be identical copies.', '31'))
         failed += 1
     s1 = open(os.path.join(FW, 'Ramp_Control', 'Radio_Security.ino')).read()
     s2 = open(os.path.join(FW, 'Ramp_Remote', 'Radio_Security.ino')).read()

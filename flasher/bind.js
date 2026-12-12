@@ -2,13 +2,20 @@
 // The phrase is written into the last 4 KB of the app partition as one more "part" of the install, so the stock
 // ESP Web Tools installer flashes it along with the firmware. Nothing is sent anywhere: it all happens in this page.
 //
-// Block layout (must match rsReadFlashedPhrase): "WSRBIND1", 1 length byte, the phrase (UTF-8, 1-64 bytes),
-// remote ID (1-4, 0 = not set), remote type / water mode (0 BOAT, 1 TIMER, 0xFF = not set), flash number (4 bytes,
-// random, never 0: a remote applies the ID / type once per flash), CRC-32 (little-endian) of everything from the
-// length byte to the flash number, then 0xFF to the end of the 4 KB.
+// Block layout (must match rsReadFlashedPhrase): "WSRBIND2", 1 length byte, the phrase (UTF-8, 1-64 bytes),
+// remote ID (1-4, 0 = not set), remote type / water mode (0 BOAT, 1 TIMER, 0xFF = not set), radio region and channel
+// (indexes into the firmware's RADIO_REGIONS, 0xFF = not set), flash number (4 bytes, random, never 0: a remote
+// applies the ID / type once per flash), CRC-32 (little-endian) of everything from the length byte to the flash
+// number, then 0xFF to the end of the 4 KB.
 (function () {
   'use strict';
-  const MAGIC = 'WSRBIND1';
+  const MAGIC = 'WSRBIND2';
+
+  // Radio regions: must match RADIO_REGIONS in the firmware (same order). Channel n = first + n * step (MHz).
+  const REGIONS = [
+    { name: 'US / Canada', first: 902.5, step: 0.5, channels: 51, def: 25 },            // 902.5-927.5, default 915.0
+    { name: 'Australia / New Zealand / Brazil', first: 920.0, step: 0.5, channels: 15, def: 6 },   // 920.0-927.0, default 923.0
+  ];
   const BLOCK = 4096;
   const KEY_PREFIX = 'waterski-ramp/bind/v1:';
   const MIN_LEN = 8, MAX_BYTES = 64;
@@ -46,7 +53,8 @@
   }
 
   // The 4 KB block to flash at the end of the app partition.
-  // opts (remotes): { remoteId: 1-4, waterMode: 0 BOAT / 1 TIMER }. flashId is random unless given (tests).
+  // opts: { region, channel } for every board, plus { remoteId: 1-4, waterMode: 0 BOAT / 1 TIMER } for remotes.
+  // flashId is random unless given (tests).
   function bindBlock(phrase, opts) {
     opts = opts || {};
     const p = enc.encode(clean(phrase));
@@ -59,6 +67,9 @@
     let i = 9 + p.length;
     block[i++] = (opts.remoteId >= 1 && opts.remoteId <= 4) ? opts.remoteId : 0;
     block[i++] = (opts.waterMode === 0 || opts.waterMode === 1) ? opts.waterMode : 0xFF;
+    const r = REGIONS[opts.region];
+    block[i++] = r ? opts.region : 0xFF;
+    block[i++] = (r && opts.channel >= 0 && opts.channel < r.channels) ? opts.channel : 0xFF;
     dv.setUint32(i, flashId >>> 0, true); i += 4;
     dv.setUint32(i, crc32(block.subarray(8, i)), true);
     return block;
@@ -110,5 +121,5 @@
     return URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
   }
 
-  window.RampBind = { clean, problem, keyCode, bindBlock, appPartition, manifestWithPhrase, crc32 };
+  window.RampBind = { REGIONS, clean, problem, keyCode, bindBlock, appPartition, manifestWithPhrase, crc32 };
 })();

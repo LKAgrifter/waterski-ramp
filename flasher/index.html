@@ -54,26 +54,29 @@
 <body>
 <main>
   <h1>Ramp firmware flasher</h1>
-  <p class="sub">Install the ramp controller or remote firmware straight from this page. No Arduino IDE, drivers or downloads.</p>
+  <p class="sub">Install the ramp or remote firmware from your browser (Chrome or Edge on a computer).</p>
 
   <div class="card bind">
     <label for="phrase">Bind phrase</label>
     <input id="phrase" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"
-           placeholder="e.g. a short sentence only your group knows">
+           placeholder="a short sentence only your group knows">
     <div class="row">
-      <span id="phraseMsg">The ramp and every remote must be flashed with the same phrase.</span>
+      <span id="phraseMsg">Use the same phrase for the ramp and every remote.</span>
       <span>Code: <span class="code" id="code">----</span></span>
     </div>
-    <p style="margin:10px 0 0">The radio messages are encrypted with this phrase, so only boards that share it can
-      control the ramp. Keep it private and write it down: you need it again to add or replace a remote. After
-      flashing, each board's NETWORK page shows <code>Bind:</code> and the code above. Nothing you type here leaves
-      this page.</p>
+    <p style="margin:10px 0 0">It encrypts the radio link. Keep it private and write it down. It never leaves this page.</p>
+    <div class="opts" style="margin:16px 0 0">
+      <label for="region">Radio region</label>
+      <select id="region"></select>
+      <label for="channel">Channel</label>
+      <select id="channel"></select>
+    </div>
+    <p style="margin:8px 0 0">Use the same region and channel for every board. Changing them means re-flashing every board.</p>
   </div>
 
   <div class="grid">
     <div class="card">
       <h2>Remote</h2>
-      <p>For a handheld remote. Pick its ID and type here (you can still change them on the remote later).</p>
       <div class="opts">
         <label for="remoteId">Remote ID</label>
         <select id="remoteId">
@@ -85,9 +88,8 @@
           <option value="1">Shore (sleeps, timer)</option>
         </select>
       </div>
-      <p style="font-size:.92rem"><strong>Boat:</strong> the water stays on while this remote is on and connected.
-        <strong>Shore:</strong> for a remote that sleeps between uses: each water tap adds an hour, like the ramp's own button.</p>
-      <p class="needs-phrase" data-needs-phrase>Type a bind phrase above first.</p>
+      <p style="font-size:.92rem">Each remote needs its own ID. Both can be changed on the remote later.</p>
+      <p class="needs-phrase" data-needs-phrase>Type a bind phrase first.</p>
       <esp-web-install-button id="install-remote" data-manifest="manifest-remote.json" hidden>
         <button slot="activate">Install remote firmware</button>
         <span slot="unsupported">Use Chrome or Edge on a computer to flash.</span>
@@ -96,8 +98,8 @@
     </div>
     <div class="card">
       <h2>Ramp controller</h2>
-      <p>For the board in the ramp. Disconnect motor and pump power before flashing.</p>
-      <p class="needs-phrase" data-needs-phrase>Type a bind phrase above first.</p>
+      <p>Disconnect motor and pump power before flashing.</p>
+      <p class="needs-phrase" data-needs-phrase>Type a bind phrase first.</p>
       <esp-web-install-button id="install-ramp" data-manifest="manifest-ramp.json" hidden>
         <button slot="activate">Install ramp firmware</button>
         <span slot="unsupported">Use Chrome or Edge on a computer to flash.</span>
@@ -106,50 +108,36 @@
     </div>
   </div>
 
-  <div class="warn">
-    <strong>This flasher never erases the board.</strong> Erasing would delete the board's <strong>Heltec radio
-    license</strong> (each board keeps it in its flash; without it the firmware stops at start-up and the screen stays
-    off), as well as its saved settings. So installing only writes the firmware: settings like the ramp's last height
-    and the motor counters are kept. Don't use other tools' "erase flash" option on these boards either.
-  </div>
-
   <h2>Steps</h2>
   <ol>
-    <li>Type the bind phrase (the same one for the ramp and all its remotes).</li>
-    <li>Plug the Heltec board into this computer with a USB-C <em>data</em> cable.</li>
-    <li>Click the install button for the board you're flashing, pick the board's port, and confirm.</li>
-    <li>Wait for it to finish (about a minute), then unplug it.</li>
-    <li><strong>Remotes:</strong> each remote talking to the same ramp needs a different ID (1&ndash;4): pick it, and
-      the type (Boat or Shore), before flashing. The remote takes them on its first start after flashing. You can
-      change them later on the remote: NETWORK page (ID) and WATER page (type), hold UP and DOWN together for 2 seconds.</li>
-    <li>Flash the ramp and all remotes from the <strong>same version</strong> and the <strong>same bind phrase</strong>.
-      Boards on older (unencrypted) firmware can't talk to this version: their NETWORK page counts them as "Old firmware heard".</li>
-    <li>Check every board's NETWORK page shows the same <code>Bind:</code> code. A board that hears another with a
-      different phrase counts it as "Bad key".</li>
+    <li>Plug the board in with a USB-C <em>data</em> cable, click its install button and pick the port.</li>
+    <li>Wait about a minute, then unplug.</li>
+    <li>Flash every board with the same version and phrase, then check each NETWORK page shows the same <code>Bind:</code> code.</li>
   </ol>
 
-  <h2>If it doesn't connect</h2>
+  <div class="warn">
+    <strong>Radio region:</strong> pick the country you use the ramp in. The settings are for personal, licence-exempt
+    use with the stock antenna (or one up to 6 dBi). Europe and the UK aren't supported yet. You're responsible for
+    following your local radio rules, and selling boards needs radio certification.
+  </div>
+
+  <div class="warn">
+    <strong>Never erase these boards.</strong> This flasher doesn't, and you shouldn't with other tools: erasing deletes
+    the board's Heltec radio license and its saved settings.
+  </div>
+
+  <h2>Troubleshooting</h2>
   <ul>
-    <li>Try another cable (many USB-C cables are charge-only) or another USB port.</li>
-    <li>Hold the board's <code>PRG</code> button while plugging it in, then try again.</li>
-    <li>Close the Arduino IDE or anything else that might have the port open.</li>
+    <li><strong>Won't connect:</strong> try another cable or port, close the Arduino IDE, or hold <code>PRG</code> while plugging in.</li>
+    <li><strong>Screen stays off:</strong> open a serial monitor at 115200 baud. If it says
+      <code>Please provide a correct license!</code>, look up the printed <code>ESP32ChipID</code> at
+      <a href="https://resource.heltec.cn/search">resource.heltec.cn/search</a> and send <code>AT+CDKEY=</code> plus the
+      32 characters (no <code>0x</code> or commas), with "Both NL &amp; CR" line endings.</li>
   </ul>
 
-  <h2>If the screen stays off after flashing</h2>
-  <p>Check the board's messages: Arduino IDE &gt; Tools &gt; Serial Monitor at 115200 baud (or the installer's
-    <em>Logs &amp; Console</em>). If it repeats <code>Please provide a correct license!</code> and an
-    <code>ESP32ChipID=</code>, the board's Heltec license was erased:</p>
-  <ol>
-    <li>Look up that chip ID at <a href="https://resource.heltec.cn/search">resource.heltec.cn/search</a>. You get
-      four numbers like <code>0x1A2B3C4D,0x...</code>.</li>
-    <li>In the Serial Monitor (line ending "Both NL &amp; CR"), send <code>AT+CDKEY=</code> followed by the four numbers
-      without the <code>0x</code> and commas (32 characters).</li>
-    <li>It answers <code>The board is actived</code> and starts. The license stays on the board from then on.</li>
-  </ol>
-
   <p class="version">Firmware version: <span id="ver">loading&hellip;</span> &middot;
-    Changing the code? See the <a href="REPO_URL">firmware repository</a> and its Arduino IDE guide.
-    Built with the Heltec ESP32 library and Arduino core: see the <a href="REPO_URL/blob/main/THIRD_PARTY_NOTICES.md">third-party notices</a>.</p>
+    <a href="REPO_URL">Source and guides</a> &middot;
+    <a href="REPO_URL/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></p>
 </main>
 <script src="no-erase.js"></script>
 <script src="bind.js"></script>
@@ -159,8 +147,18 @@
     const input = document.getElementById('phrase'), msg = document.getElementById('phraseMsg'), code = document.getElementById('code');
     const buttons = ['remote', 'ramp'].map(k => document.getElementById('install-' + k));
     const remoteId = document.getElementById('remoteId'), remoteType = document.getElementById('remoteType');
-    // Settings written into each board's block: the remote's ID and type, nothing for the ramp
-    const optsFor = i => i === 0 ? { remoteId: +remoteId.value, waterMode: +remoteType.value } : {};
+    const region = document.getElementById('region'), channel = document.getElementById('channel');
+    RampBind.REGIONS.forEach((r, i) => region.add(new Option(r.name, i)));
+    function fillChannels() {
+      const r = RampBind.REGIONS[+region.value];
+      channel.length = 0;
+      for (let n = 0; n < r.channels; n++)
+        channel.add(new Option((r.first + n * r.step).toFixed(1) + ' MHz' + (n === r.def ? ' (default)' : ''), n, n === r.def, n === r.def));
+    }
+    fillChannels();
+    // Settings written into each board's block: the radio region and channel for both, the remote's ID and type
+    const radio = () => ({ region: +region.value, channel: +channel.value });
+    const optsFor = i => Object.assign(radio(), i === 0 ? { remoteId: +remoteId.value, waterMode: +remoteType.value } : {});
     const hints = document.querySelectorAll('[data-needs-phrase]');
     const defaultMsg = msg.textContent;
     let timer = 0, run = 0, urls = [];
@@ -195,6 +193,8 @@
     input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(update, 250); });
     remoteId.addEventListener('change', update);
     remoteType.addEventListener('change', update);
+    region.addEventListener('change', () => { fillChannels(); update(); });
+    channel.addEventListener('change', update);
     update();
   })();
 

@@ -10,22 +10,36 @@ Read this before changing behaviour. Settings are named constants near the top o
   buttons and OLED menu, and is the single source of truth for everything.
 - **Remotes** (`firmware/Ramp_Remote`, up to 4): same board, buttons and menu layout. A remote never decides
   anything: it sends requests and shows what the ramp reports.
-- **Radio:** LoRa point-to-multipoint, 915 MHz, SF10, 500 kHz, CR 4/6, 21 dBm (see [FCC](#fcc)).
+- **Radio:** LoRa point-to-multipoint, CR 4/6. Region and channel are saved settings; default US/CA 915.0 MHz,
+  SF10, 500 kHz, 22 dBm (see [Radio regions](#radio-regions)).
 
-### FCC
+### Radio regions
 
-The radio uses one fixed channel (915.0 MHz), so under FCC Part 15.247 it counts as a digitally modulated (DTS)
-transmitter, which must have a 6 dB bandwidth of at least 500 kHz, at most 30 dBm conducted, and at most 8 dBm in
-any 3 kHz. Hence **500 kHz bandwidth**: a fixed-channel LoRa link at 125 or 250 kHz only qualifies if it hops
-(at least 50 channels for 125 kHz) or drops to Part 15.249's low power (about -1 dBm), which would kill the range.
+`RADIO_REGIONS` (main tab of both sketches) lists each region's channels and LoRa settings; the web flasher has the
+same table (`REGIONS` in `flasher/bind.js`, same order: keep them in step). The region and channel are picked only in
+the web flasher and written into the bind block (`"WSRBIND2"`, see `Radio_Security.ino`); there is deliberately no
+menu for them. At start-up `loadRadioSettings()` (`Radio_Region.ino`, identical in both sketches) reads them
+**before** `Radio.Init`, so the radio never starts on other settings. No block, an older `"WSRBIND1"` block or bad
+values give US/CA 915.0 MHz. Every unit must match. The settings are chosen to be legal for licence-exempt, personal
+use (home-built, not sold) in each region:
 
-- SF10 at 500 kHz has the same 2.048 ms symbol time as the old SF8 at 125 kHz and about 1 dB less link budget
-  (sensitivity roughly -126 vs -127 dBm), with shorter packets.
-- 21 dBm over ~500 kHz is about -1 dBm per 3 kHz, well under the 8 dBm limit. Keep `TX_OUTPUT_POWER` at or below
-  22 dBm (the SX1262's maximum) and antenna gain at or below 6 dBi.
-- Changing bandwidth, spreading factor, frequency or power changes compliance: check this section first.
-- Home-built units for your own use (up to 5, not sold) don't need FCC authorization but must meet these limits
-  (47 CFR 15.23). Selling units needs FCC equipment authorization (testing at an accredited lab), even with these settings.
+| Region | Band rules | Channels | Settings |
+|---|---|---|---|
+| US/CA | FCC 15.247 / ISED RSS-247: a fixed channel must be a digitally modulated (DTS) transmitter: 6 dB bandwidth >= 500 kHz, <= 30 dBm, <= 8 dBm per 3 kHz | 902.5-927.5 MHz (default 915.0) | SF10, 500 kHz, 22 dBm |
+| AU/NZ/BR | AU LIPD class licence: 915-928 MHz, 1 W EIRP, <= 25 mW per 3 kHz. NZ SRD GURL: 915-928 MHz, 1 W EIRP, strict limit below 915 MHz. Brazil: 915-928 MHz, 500 kHz minimum for new certifications since Oct 2026 | 920.0-927.0 MHz (default 923.0) | SF10, 500 kHz, 22 dBm |
+
+- Why 500 kHz for a fixed channel in the US: at 125 or 250 kHz it would have to hop (at least 50 channels for
+  125 kHz) or drop to Part 15.249's power (about -1 dBm). SF10 at 500 kHz has the same 2.048 ms symbol time as SF8
+  at 125 kHz and about 1 dB less link budget (sensitivity roughly -126 vs -127 dBm), with shorter packets.
+- 22 dBm (the SX1262's maximum) over ~500 kHz is about 0 dBm per 3 kHz. Antenna gain up to 6 dBi keeps every region
+  within its limits.
+- The link's timing (4 Hz telemetry plus a command in each gap) only fits SF10/500 kHz or SF8/125 kHz.
+- **Not supported yet:** EU/UK (869.4-869.65 MHz at 500 mW ERP is the useful sub-band, but its 10% on-air limit per
+  hour needs a low-duty link: the ramp now transmits ~36% of the time), Japan (certified radios required, 13 dBm,
+  listen-before-talk), India (200 kHz maximum bandwidth). EU and India also need the 868 MHz board.
+- Changing a region's band, bandwidth, spreading factor or power changes compliance: check this section first.
+- Home-built units for your own use are licence-exempt if they meet these limits (US: 47 CFR 15.23, up to 5 units).
+  Selling units needs radio certification in each country (US: FCC equipment authorization).
 
 ### Radio protocol (`LORA_Coms_Ramp.ino` / `LORA_Coms_Remote.ino`)
 
@@ -49,7 +63,8 @@ any 3 kHz. Hence **500 kHz bandwidth**: a fixed-channel LoRa link at 125 or 250 
   after the ramp reboots.
 - **Bind phrase sources**, first found wins: `bind_phrase.h` in the sketch folder (`#define BIND_PHRASE "..."`,
   gitignored - never commit a phrase, the repo is public); the block the web flasher writes in the last 4 KB of the
-  app partition (`"WSRBIND1"`, length, phrase, remote ID, water mode, random flash number, CRC-32; `flasher/bind.js`
+  app partition (`"WSRBIND2"`, length, phrase, remote ID, water mode, radio region, radio channel, random flash
+  number, CRC-32; older `"WSRBIND1"` blocks lack the two radio bytes; `flasher/bind.js`
   builds it and adds it to the ESP Web Tools manifest as an extra part); otherwise unbound (the phrase `""`, a public key: works between unbound boards, but
   isn't secure). The NETWORK pages show `Bind:` and a 4-character code (first 2 bytes of SHA-256(key)), plus
   "Bad key" (wrong key or stale echo), "Replayed" and "Old firmware heard" (unencrypted 8 / 19-byte packets).
@@ -201,8 +216,8 @@ and auto-generates function prototypes. That auto-generation is unreliable, so:
   arguments, need a hand-written forward declaration in the main tab (see the "Forward declarations" block).
 - Constants and globals used by several tabs live in the main tab.
 - Don't use `namespace` or file-scope `static` functions across tabs.
-- `Games.ino`, `Radio_Security.ino` and `Boot_Animation.ino` (the boot screen's ramp-jump animation) must stay
-  identical copies in both sketch folders (the tests check this).
+- `Games.ino`, `Radio_Security.ino`, `Radio_Region.ino` and `Boot_Animation.ino` (the boot screen's ramp-jump
+  animation) must stay identical copies in both sketch folders (the tests check this).
 
 ## Tests
 
