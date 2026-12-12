@@ -45,8 +45,7 @@ Per remote (up to 4).
 | Qty | Part | Spec | Where we got it | Price |
 |---|---|---|---|---|
 | 1 | Heltec WiFi LoRa 32 (V3) | Same version as the ramp's | | |
-| 4 | Push button (UP, DOWN, MENU, BACK) | Momentary | | |
-| 4 | Height buttons + ladder resistors | | | |
+| 8 | Push button (UP, DOWN, MENU, BACK/WATER, 4 height buttons) | Momentary |https://www.amazon.com/dp/B0811QKG1R|$8.99|
 | 1 | Battery / power | | | |
 | 1 | Case | | | |
 
