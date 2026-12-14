@@ -18,9 +18,8 @@ own. Pair our control system with your hardware, or build brackets using our pla
 ## Why We Built It
 
 The lake used by The Ohio State Waterski Team had a ramp that was equipped with a bottle jack + two pinned supports which allowed manual height changes.
-While this system worked on paper, the combined drive to the ramp + the time to change the height proved inconvenient, and thus the height was rarely changed.
-This unfortunately stood in the way of first time jumpers' opportunity to use a lower ramp height as they built up skill. Thus the project was born, with the 
-goal of enabling rapid height changes to help give new jumpers a head start. 
+This system worked, but the time to change the height proved inconvenient, resulting in the height staying at 5ft. This the project was born with the 
+goal of enabling rapid height changes to help new team jumpers an opportunity to learn at a lower ramp height. 
 
 ## What's in this project
 
