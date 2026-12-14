@@ -14,6 +14,7 @@ own. Pair our control system with your hardware, or build brackets using our pla
   <img src="hardware/brackets/photos/ramp-installed-overview.jpg" width="49%" alt="The ramp's jack, brackets, coupler and controller installed">
   <img src="hardware/pcb/images/controller-pcb.png" width="44%" alt="The ramp controller PCB">
 </p>
+
 ## Why We Built It
 
 The lake used by The Ohio State Waterski Team had a ramp that was equipped with a bottle jack + two pinned supports which allowed manual height changes.
