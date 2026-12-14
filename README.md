@@ -19,7 +19,7 @@ own. Pair our control system with your hardware, or build brackets using our pla
 
 The lake used by The Ohio State Waterski Team had a ramp that was equipped with a bottle jack + two pinned supports which allowed manual height changes.
 This system worked, but took forever, resulting in the height staying at 5ft. This the project was born with the 
-goal of enabling rapid height changes to help new team jumpers an opportunity to learn at a lower ramp height. 
+goal of enabling rapid height changes to give new jumpers an opportunity to learn at a lower ramp height. 
 
 ## What's in this project
 
