@@ -144,6 +144,10 @@ it reports moving over a live link) and always returns to HOME.
   - On the ramp, timer water (from the ramp or a TIMER remote) is a fixed timer that BOAT keep-alives never
     stretch. The ramp's Water page shows who set it ("Timer by: REMOTE n").
 
+**Heights are set in hardware:** 4.0 / 4.5 / 5.0 / 5.5 in the code are only names for the four switches. The real height
+is wherever each switch is screwed to its aluminum extrusion, so calibrate a height by sliding its switch, not in code:
+[height switches](../hardware/height-switches/README.md).
+
 **Position knowledge:** the ramp only *knows* its height while sitting on a sensor. `Ramp_Height` updates only
 when a sensor triggers. `Pos_Side` (-1/0/+1) records which side of that sensor the ramp moved to, so picking the
 height it just left drives back to it.

@@ -179,6 +179,10 @@ The ramp only knows its height while it sits on one of the four sensors. When it
 
 After switching the ramp off and on, it may show CAL REQUIRED if it isn't sitting on a sensor. Drive it to a height from the MANUAL page as above.
 
+### If a height measures wrong
+
+CAL REQUIRED only means the ramp has lost its place. It doesn't change how high 4.0, 4.5, 5.0 or 5.5 ft really is. Each height is set by where its magnetic switch is screwed to the aluminum extrusion beside the jack. To correct one, slide that switch with a screwdriver: [Calibrating a height](../hardware/height-switches/README.md#calibrating-a-height). There is no menu setting for it and nothing to reflash.
+
 ## Games
 
 Both units have a hidden Water Ski Arcade with five games. The games never touch the motor, the water or the radio, and the ramp's safety checks keep running while you play.

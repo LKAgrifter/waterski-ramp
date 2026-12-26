@@ -30,6 +30,7 @@ goal of enabling rapid height changes to give new jumpers an opportunity to lear
 | **Simulator** | The [ramp simulator](https://lkagrifter.github.io/waterski-ramp-sim/) runs the real controller firmware in your browser with a 3D model of the ramp, and can drive a real board over USB. |
 | **[Controller PCB](hardware/pcb/README.md)** | KiCad project, Gerbers ready to order, parts list and a connection table for every terminal. |
 | **[Jack brackets](hardware/brackets/README.md)** | Fabrication drawings, STEP and SolidWorks files, install steps, build photos and FEA. |
+| **[Height switches](hardware/height-switches/README.md)** | Four magnetic switches on an aluminum extrusion. Slide one with a screwdriver to calibrate its height: no software change. |
 | **[Motor coupler](hardware/coupler/README.md)** | The 3D-printed link from the motor to the jack: print files and analysis. |
 | **[Capstone](capstone/README.md)** | Our OSU senior capstone poster: test results, FEA and radio range. |
 
@@ -48,7 +49,9 @@ goal of enabling rapid height changes to give new jumpers an opportunity to lear
    [wiring rules](docs/DEVELOPMENT.md#hardware-facts-the-code-depends-on), and fit the brackets
    ([install steps](hardware/brackets/README.md#install)). Bought parts: [hardware overview](hardware/README.md#other-parts).
 5. **First run.** The ramp starts in CAL REQUIRED: on its MANUAL page, drive it with the ramp's own buttons until it
-   reaches a height sensor. Read [Safety](#safety) before using it with skiers.
+   reaches a height sensor. Then measure each height and
+   [set its switch with a screwdriver](hardware/height-switches/README.md#calibrating-a-height).
+   Read [Safety](#safety) before using it with skiers.
 
 ## Using it
 
@@ -104,7 +107,7 @@ firmware/
   Ramp_Control/   ramp controller sketch (open Ramp_Control.ino in the Arduino IDE)
   Ramp_Remote/    remote sketch (open Ramp_Remote.ino)
 flasher/          browser flasher page (published to GitHub Pages by the build)
-hardware/         pcb/, brackets/ (with fea/), coupler/: see hardware/README.md
+hardware/         pcb/, brackets/ (with fea/), height-switches/, coupler/: see hardware/README.md
 docs/             USER_GUIDE.md, DEVELOPMENT.md, ARDUINO_IDE_SETUP.md
 capstone/         class deliverables: the final poster (PDF, PowerPoint)
 tests/host/       PC tests of the firmware logic (see tests/host/README.md)
