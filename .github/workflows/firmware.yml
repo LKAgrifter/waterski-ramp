@@ -11,6 +11,8 @@ on:
   push:
     branches: [main]
     paths: ['firmware/**', 'flasher/**', 'tests/**', '.github/workflows/firmware.yml']
+  pull_request:   # Tests and compiles only: the deploy job is skipped, so nothing is published
+    paths: ['firmware/**', 'flasher/**', 'tests/**', '.github/workflows/firmware.yml']
   release:
     types: [published]
   workflow_dispatch:

@@ -238,7 +238,8 @@ range or library-version problems. See `tests/host/README.md`.
 - `.github/workflows/firmware.yml` runs on every push to `main` (firmware, flasher or tests changed), on a
   published release, or by hand: host tests first, then `arduino-cli` compiles both sketches for
   `Heltec-esp32:esp32:heltec_wifi_lora_32_V3` (plus a compile-only check of the `SIM_MODE` build), and the
-  `flasher/` page plus the binaries are published to GitHub Pages. On a release, a zip of the binaries is attached too.
+  `flasher/` page plus the binaries are published to GitHub Pages. On a pull request it tests and compiles
+  but doesn't publish. On a release, a zip of the binaries is attached too.
 - **Pin the board package and library versions** in the workflow (`CORE_VERSION`, `LIBRARY_VERSION`) to the ones
   that work, and use the same in the Arduino IDE guide.
 - The flasher (ESP Web Tools 10.1.0, pinned) writes five parts: bootloader at 0x0, partition table 0x8000,
