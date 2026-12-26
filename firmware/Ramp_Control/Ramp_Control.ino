@@ -151,6 +151,11 @@ constexpr unsigned long MOTOR_STEP_TIMEOUT_MS = 100000;
 // whichever direction it arrives from. "Last stop: OFF sw!" on Diagnostics means it's too long (it drove out the far side).
 constexpr unsigned long STOP_OVERRUN_MS = 2000;
 static_assert(STOP_OVERRUN_MS <= 10000, "STOP_OVERRUN_MS: keep it to a few seconds");
+// APPROACH FROM BELOW: a move that comes DOWN to 4.5 or 5 ft drives on through that switch until it reads off, then comes
+// back UP to it and stops with the normal STOP_OVERRUN_MS, so it parks in the same spot as when it arrives going up.
+// Never at 4 ft: going past the bottom switch could crash the jack. If the switch still reads on after this long, it's
+// stuck or its wire is broken: the ramp stops with a SENSOR FAULT. 20 s = ~45 mm, well short of the next switch (152 mm).
+constexpr unsigned long UNDERSHOOT_MAX_MS = 20000;
 constexpr unsigned long DIR_RELAY_DROP_MS = 100;       // Direction relay releases this long after the motor power relay opens
 constexpr unsigned long WATER_RESUME_DELAY_MS = 1000;   // Water comes back on this long after the motor stops (if it was on)
 
@@ -196,6 +201,13 @@ enum ControlMode
 {
   MODE_AUTO,
   MODE_MANUAL
+};
+
+enum UndershootPhase //Coming DOWN to 4.5 / 5 ft: go past the switch, then come back up to it
+{
+  UNDERSHOOT_NONE,
+  UNDERSHOOT_DOWN,   // On the target's switch, still driving down until it reads off
+  UNDERSHOOT_UP      // Below the switch: turning around and driving back up to it
 };
 
 enum ScreenState //Define screen pages
@@ -318,6 +330,9 @@ struct SystemState
   bool Overrun_Active = false;      // Driving the extra STOP_OVERRUN_MS past the target switch
   unsigned long Overrun_Start = 0;
   float Overrun_Target = 0.0f;
+  UndershootPhase Undershoot_Phase = UNDERSHOOT_NONE;   // Coming down to 4.5 / 5 ft (see UNDERSHOOT_MAX_MS)
+  unsigned long Undershoot_Start = 0;
+  float Undershoot_Target = 0.0f;
   bool Last_Stop_On_Switch = true;  // Did the last AUTO stop end with its switch still on? (Diagnostics)
   unsigned long Last_Zone_Ms = 0;   // How long a switch stayed on while driving straight through it (Diagnostics)
   float Leg_Target = 0.0f;    // The height the motor was heading for when it last started (missed-switch check)
@@ -390,7 +405,8 @@ Diagnostics diag;
 
 // MOTOR USAGE counters, shown at the bottom of the Diagnostics page. Saved in flash, so they survive power cuts and
 // reflashing (only a full flash erase clears them; the web flasher never erases). A CYCLE is one motor run, from start to stop: a
-// height move is usually one cycle, each press-and-hold on a MANUAL page is one, and a move that reverses is two.
+// height move is usually one cycle, each press-and-hold on a MANUAL page is one, and a move that reverses
+// (including every move DOWN to 4.5 or 5 ft, which comes back up to the switch) is two.
 struct MotorUsage
 {
   uint32_t cycles = 0;        // Every motor run

@@ -112,6 +112,7 @@ void cancelManualControl()
     state.Control_Mode = MODE_AUTO;
     state.Desired_Height = state.Ramp_Height;
     state.Height_Request_Active = false;   // Stay wherever manual left it (even between heights) until a new height is picked
+    state.Undershoot_Phase = UNDERSHOOT_NONE;
     clearDirectionChange();
 }
 
@@ -306,6 +307,13 @@ void motorUsageStep(unsigned long ms)
   motorUse.stepMsSum += ms;
 }
 
+// Heights that a downward move goes past and comes back up to. Only 4.5 and 5 ft: undershooting 4 ft could crash the
+// jack, and 5.5 ft is only ever reached going up.
+bool undershootAllowed(float height)
+{
+  return height == 4.5f || height == 5.0f;
+}
+
 //Ramp Motion and Failsafes
 
 void updateMotorControl()  //This function handles ALL processing relating to motor Power
@@ -379,14 +387,55 @@ void updateMotorControl()  //This function handles ALL processing relating to mo
       }
     }
 
+    // A new pick (or anything that ended the move) cancels an undershoot in progress
+    if (state.Undershoot_Phase != UNDERSHOOT_NONE &&
+        (!state.Height_Request_Active || state.Desired_Height != state.Undershoot_Target))
+      state.Undershoot_Phase = UNDERSHOOT_NONE;
+
     if (!overrunning)
     {
       // At the target? If we've moved off Ramp_Height's switch and a height request is active (e.g. you picked 5 ft and
       // then went back to 4 ft before it got there), we're NOT there yet - drive back to it.
       bool atTarget = (state.Ramp_Height == state.Desired_Height) &&
                       (state.Pos_Side == 0 || !state.Height_Request_Active);
+
+      // Coming DOWN to 4.5 / 5 ft: keep going until the switch reads off, then come back up to it, so the ramp always
+      // stops on the same side of the switch.
+      if (atTarget && state.Undershoot_Phase == UNDERSHOOT_NONE && state.Height_Request_Active &&
+          state.Motor_Running && !state.Motor_Direction_Up && anyLimitActive() && undershootAllowed(state.Desired_Height))
+      {
+        state.Undershoot_Phase = UNDERSHOOT_DOWN;
+        state.Undershoot_Start = millis();
+        state.Undershoot_Target = state.Desired_Height;
+      }
+
+      if (state.Undershoot_Phase == UNDERSHOOT_DOWN)
+      {
+        if (!anyLimitActive())
+        {
+          state.Undershoot_Phase = UNDERSHOOT_UP;
+        }
+        else if (millis() - state.Undershoot_Start > UNDERSHOOT_MAX_MS)
+        {
+          // Never read off: stuck switch or broken wire. Don't keep driving down on a sensor that can't be trusted.
+          state.Undershoot_Phase = UNDERSHOOT_NONE;
+          setHeightSensorFault(limitMask());
+          motorStop();
+          clearDirectionChange();
+          return;
+        }
+      }
+
+      // Not there yet while going past the switch, or until it's reached again with the motor driving UP (a flicker of
+      // the switch while turning around doesn't count)
+      if (state.Undershoot_Phase == UNDERSHOOT_DOWN ||
+          (state.Undershoot_Phase == UNDERSHOOT_UP &&
+           !(state.Motor_Running && state.Motor_Direction_Up && anyLimitActive())))
+        atTarget = false;
+
       if (atTarget)
       {
+        state.Undershoot_Phase = UNDERSHOOT_NONE;
         // Only an AUTO move to a picked height overruns. A manual release, a remote stop or the dead-man must stop NOW.
         const bool arrivedFromRequest = state.Height_Request_Active;
         state.Height_Request_Active = false;
@@ -422,7 +471,7 @@ void updateMotorControl()  //This function handles ALL processing relating to mo
 
       //Choose the motor direction (Pos_Side says which side of Ramp_Height we are on when the target equals it)
       if (state.Desired_Height > state.Ramp_Height ||
-          (state.Desired_Height == state.Ramp_Height && state.Pos_Side < 0))
+          (state.Desired_Height == state.Ramp_Height && (state.Pos_Side < 0 || state.Undershoot_Phase == UNDERSHOOT_UP)))
       {
         requestMotorUp();
       } 
