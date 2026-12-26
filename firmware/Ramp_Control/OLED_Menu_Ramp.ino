@@ -293,6 +293,8 @@ void drawSetHeightScreen()
         s = "CAL REQUIRED";
     else if (state.Motor_Running)
         s = state.Motor_Direction_Up ? "Moving UP..." : "Moving DOWN...";
+    else if (state.Undershoot_Phase == UNDERSHOOT_UP && (state.DirectionChangePending || state.MotorPowerPending))
+        s = "Centering...";   // Turning around below the switch, about to come back up to it
     else if (nowHeightKnown() && abs(state.Ramp_Height - state.Desired_Height) < 0.1)
         s = "At height";
     drawRow(3, s);

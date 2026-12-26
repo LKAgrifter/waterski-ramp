@@ -43,6 +43,7 @@ TESTCASES = [
     ('remote_logic',             'remote_logic.cpp',            'remote',     [], False),
     ('ramp_motion',              'ramp_motion.cpp',             'ramp',       ['ZONE_MM=8'], False),
     ('motion_overrun_too_long',  'motion_overrun_too_long.cpp', 'ramp',       ['ZONE_MM=1'], False),
+    ('motion_undershoot',        'motion_undershoot.cpp',       'ramp',       ['ZONE_MM=8'], False),
     ('motion_missed_switch',     'motion_missed_switch.cpp',    'ramp_long',  ['ZONE_MM=8'], False),
     ('reversal_water',           'reversal_water.cpp',          'ramp',       ['CALMODE=0'], False),
     ('ladder_cal_mode_ramp',     'reversal_water.cpp',          'ramp_cal',   ['CALMODE=1'], False),

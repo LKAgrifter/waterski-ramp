@@ -176,6 +176,13 @@ height it just left drives back to it.
   is reached - manual release, remote stop, dead-man and faults stop immediately. Calibrate with Diagnostics:
   "Zone" = time a sensor stays on when driven straight through; set the overrun to about half. "Last stop: OFF sw!"
   means it's too long.
+- **4.5 and 5 ft are always approached from below:** a move that comes *down* to 4.5 or 5 ft drives on through the
+  sensor until it reads off, reverses (normal 1 s reversal delay), comes back up to it and does the normal stop overrun.
+  So it parks in the same spot whichever way it came. **Never at 4 ft**: going past the bottom sensor could crash the
+  jack. 4 ft is only reached going down and 5.5 ft only going up, so those are consistent anyway. A sensor that still
+  reads on after `UNDERSHOOT_MAX_MS` (20 s, ~45 mm) is stuck or has a broken wire: SENSOR FAULT, motor stopped.
+  Changing the pick or driving manually cancels it. In the usage counters such a move is two cycles (one down, one up).
+  Test: `motion_undershoot.cpp`.
 - **Per-step motor timeout** `MOTOR_STEP_TIMEOUT_MS` (100 s): restarts at every sensor reached. Diagnostics shows
   the measured "Step" time; set ~1.5x the slowest step.
 - **Motor usage counters** (`MotorUsage motorUse`, bottom of the ramp's Diagnostics list): cycles (= motor runs,
@@ -235,7 +242,8 @@ range or library-version problems. See `tests/host/README.md`.
 - `.github/workflows/firmware.yml` runs on every push to `main` (firmware, flasher or tests changed), on a
   published release, or by hand: host tests first, then `arduino-cli` compiles both sketches for
   `Heltec-esp32:esp32:heltec_wifi_lora_32_V3` (plus a compile-only check of the `SIM_MODE` build), and the
-  `flasher/` page plus the binaries are published to GitHub Pages. On a release, a zip of the binaries is attached too.
+  `flasher/` page plus the binaries are published to GitHub Pages. On a pull request it tests and compiles
+  but doesn't publish. On a release, a zip of the binaries is attached too.
 - **Pin the board package and library versions** in the workflow (`CORE_VERSION`, `LIBRARY_VERSION`) to the ones
   that work, and use the same in the Arduino IDE guide.
 - The flasher (ESP Web Tools 10.1.0, pinned) writes five parts: bootloader at 0x0, partition table 0x8000,

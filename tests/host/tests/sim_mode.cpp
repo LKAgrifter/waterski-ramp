@@ -115,7 +115,7 @@ int main(){
   g_serialIn+="@SIM ON\n"; run(5); CHECK(helloCount==h0+2 && normalCount==0 && simActive,"a repeated @SIM ON just gets @HELLO again");
 
   // Manual drive at the ramp works too (MANUAL page, hold UP)
-  goPage(SCREEN_HEIGHT); pinv[7]=0; run(5000); pinv[7]=1; run(2000);
+  goPage(SCREEN_HEIGHT); pinv[7]=0; run(8000); pinv[7]=1; run(2000);   // (parked in the lower half of the sensor range: 8 s drives clear of it)
   CHECK(pos>4.5+ZONE && !state.Motor_Running && rPow==0,"manual UP on the MANUAL page moves the virtual ramp, and stops on release");
 #endif
 #else

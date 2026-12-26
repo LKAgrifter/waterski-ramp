@@ -66,7 +66,9 @@ The page shows time left, the hours set and who started it: RAMP, REMOTE (a boat
 
 ![Ramp SET HEIGHT page: 5.0 ft picked, moving up from 4.0 ft](images/user-guide/ramp-setheight-moving.png)
 
-Press a height button (4.0, 4.5, 5.0 or 5.5 ft) and the ramp drives there and stops on that height's sensor. The bottom line shows Ready, Moving UP / DOWN, At height or why it can't move.
+Press a height button (4.0, 4.5, 5.0 or 5.5 ft) and the ramp drives there and stops on that height's sensor. The bottom line shows Ready, Moving UP / DOWN, Centering, At height or why it can't move.
+
+When the ramp comes **down** to 4.5 or 5.0 ft, it goes slightly past the height, pauses about a second, then comes back up and stops. That's normal: it makes the ramp stop in the same spot whether it came from above or below. It never does this at 4.0 ft, where going too low could damage the jack.
 
 Height buttons only work on this page, so a button bumped on another page can't move the ramp. While a height picked at the ramp is moving, the remotes can't change it.
 
@@ -171,7 +173,7 @@ The ramp only knows its height while it sits on one of the four sensors. When it
 | Message | Why | What to do |
 | --- | --- | --- |
 | CAL REQUIRED | No sensor was on at power-up (it may have been moved while off), the power was cut while it was moving, or it was just reflashed | At the ramp: MANUAL page, hold UP or DOWN until it reaches any height. The first sensor it reaches clears it. Heights picked from the ramp or a remote, and driving from a remote, are refused until then. |
-| SENSOR FAULT | Two sensors read on at once (a wiring fault or an unplugged sensor), or a move went past its target's sensor without seeing it | Check the sensor wiring; DIAGNOSTICS lists which sensors read on and which are faulty. The motor won't run until the ramp controller is switched off and on again. |
+| SENSOR FAULT | Two sensors read on at once (a wiring fault or an unplugged sensor), a move went past its target's sensor without seeing it, or a sensor stayed on while the ramp drove away from it | Check the sensor wiring; DIAGNOSTICS lists which sensors read on and which are faulty. The motor won't run until the ramp controller is switched off and on again. |
 | MOTOR TIMEOUT | The motor ran 100 seconds without reaching the next sensor (jammed, slipping or a dead sensor) | Find out why it didn't arrive, then switch the ramp controller off and on again to clear it. |
 | NO RAMP LINK (remote) | The remote can't hear the ramp: out of range or the ramp is off | Move closer or check the ramp controller has power. |
 
