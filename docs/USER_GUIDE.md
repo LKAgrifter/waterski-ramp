@@ -70,7 +70,7 @@ Press a height button (4.0, 4.5, 5.0 or 5.5 ft) and the ramp drives there and st
 
 When the ramp comes **down** to 4.5 or 5.0 ft, it goes slightly past the height, pauses about a second, then comes back up and stops. That's normal: it makes the ramp stop in the same spot whether it came from above or below. It never does this at 4.0 ft, where going too low could damage the jack.
 
-Height buttons only work on this page, so a button bumped on another page can't move the ramp. While a height picked at the ramp is moving, the remotes can't change it.
+Height buttons only work on this page, so a button bumped on another page can't move the ramp. While the ramp is moving to a height picked at the ramp, the remotes can't pick a different one. Holding UP or DOWN on a remote's MANUAL page still takes over.
 
 ### 4. MANUAL ADJUST
 
