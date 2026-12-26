@@ -115,9 +115,9 @@ The remote has the same six pages. It sends each request to the ramp and shows w
 
 ![Remote HOME page: Ramp ONLINE](images/user-guide/remote-home.png)
 
-Same as the ramp's HOME, but the bottom line shows "Ramp: ONLINE / OFFLINE". Extra status messages: NO RAMP LINK, RAMP IN USE (someone is using the ramp's own buttons), REMOTE 2 IN CONTROL (another remote is using the ramp, see below) and NO RESPONSE (a request wasn't answered).
+Same as the ramp's HOME, but the bottom line shows "Ramp: ONLINE / OFFLINE". Extra status messages: NO RAMP LINK, RAMP IN USE (the ramp is moving to a height picked at the ramp, or someone is driving it with the ramp's own buttons), REMOTE 2 IN CONTROL (another remote is using the ramp, see below) and NO RESPONSE (a request wasn't answered).
 
-**One remote at a time.** When the ramp takes a height pick or manual drive from a remote, that remote has control until the ramp has stopped moving and 5 more seconds have passed. Meanwhile the other remotes can't pick a height or drive it by hand: their screens say "Remote 2 has control" (with that remote's number). Water still works from every remote, and the buttons on the ramp itself always win.
+**One remote at a time.** When the ramp takes a height pick or manual drive from a remote, that remote has control until the ramp has stopped moving and 5 more seconds have passed. Meanwhile the other remotes can't pick a height or drive it by hand: their screens say "Remote 2 has control" (with that remote's number). Water still works from every remote. The buttons on the ramp itself work at any time and take control from the remote.
 
 ### 2. WATER
 
@@ -141,6 +141,8 @@ Quick taps in TIMER mode are queued ("Adding +3 h...") and each counts exactly o
 ![Remote SET HEIGHT page: 5.0 ft picked, ramp moving up](images/user-guide/remote-setheight-moving.png)
 
 Works like the ramp: press a height button. The bottom line shows Sending..., then the ramp's progress, or why it was refused: "Ramp buttons in use", "Remote 2 has control", "No response, retry", "Ramp CAL REQUIRED".
+
+"Ramp buttons in use" also shows while the ramp is moving to a height picked at the ramp. Wait until it stops there, then pick again.
 
 ### 4. MANUAL ADJUST
 
