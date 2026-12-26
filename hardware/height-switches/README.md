@@ -64,7 +64,8 @@ or magnet. You need a screwdriver, a tape measure and a pencil or marker.
 1. **Put the ramp in the water as it will be used,** level and with nobody standing on it. Ramp height is measured
    from the water, so a measurement on land doesn't count.
 2. **Send the ramp to the height** from the SET HEIGHT page and let it stop by itself. Don't use the MANUAL page to
-   get there: it stops at a slightly different point (see the note on overrun below).
+   get there: it stops at a slightly different point. Coming down to 4.5 or 5.0 ft, the ramp goes past the
+   height, pauses about a second and comes back up, so wait until it has finished.
 3. **Measure** straight up from the water to the top of the takeoff edge. Write down how far off it is.
 4. **Move the ramp to a neighboring height** from the SET HEIGHT page, then **switch off the ramp's power.** Moving
    it away first matters: the controller won't drive back to a height it thinks it's already at.
@@ -75,7 +76,8 @@ or magnet. You need a screwdriver, a tape measure and a pencil or marker.
 8. **Switch the power on, send the ramp to the height again and measure.** Repeat until it's right. The deck may not
    move exactly as far as the switch did, so expect a second small adjustment.
 
-Do the same for each height. Then check 4.5 and 5.0 ft **from both directions**, once coming up and once coming down.
+Do the same for each height. You can come to a height from above or below: the ramp always finishes a move to 4.5 or
+5.0 ft going up, so it stops in the same spot either way. It never goes past 4.0 ft, because that could crash the jack.
 
 ### Tournament heights
 
@@ -87,9 +89,9 @@ and use the current edition.
 
 ### The one related software setting
 
-A switch turns on at the edge of the magnet's range, so after a height is picked the ramp runs on for 2 seconds
-(about 4.5 mm) to stop nearer the middle. If 4.5 or 5.0 ft measures differently coming up than coming down, this time
-(`STOP_OVERRUN_MS`) may need tuning to the magnet: see "Stop overrun" in
+A switch turns on at the edge of the magnet's range, so after reaching the switch the ramp runs on for 2 seconds (about
+4.5 mm) to stop nearer the middle. This time is `STOP_OVERRUN_MS`. If DIAGNOSTICS shows "Last stop: OFF sw!", it's too
+long for the magnet: see "Stop overrun" in
 [DEVELOPMENT.md](../../docs/DEVELOPMENT.md#behaviour-and-safety-rules-decisions-made-on-purpose). Set it before
 fine-tuning the switches, because it shifts where the ramp stops. It isn't a way to calibrate heights: it applies to
 all four.
@@ -101,7 +103,7 @@ all four.
 | One height is off, the others are right | That switch has slipped or needs adjusting |
 | All four are off by about the same amount | The magnet or the extrusion has moved. Fix that instead of moving four switches |
 | All four have changed and nothing has moved on the jack | The ramp is floating differently: check for extra weight or water in the floats |
-| SENSOR FAULT | Two switches read on at once (loose wire, or switches too close together), or the ramp passed a switch without seeing it (switch too far from the magnet). DIAGNOSTICS lists which |
+| SENSOR FAULT | Two switches read on at once (loose wire, or switches too close together), the ramp passed a switch without seeing it (switch too far from the magnet), or a switch stayed on while the ramp drove away from it. DIAGNOSTICS lists which |
 | MOTOR TIMEOUT | The ramp didn't reach the next switch within 100 seconds: a jam, a dead switch, or a switch too far from the magnet |
 
 What each message means and how to clear it: [user guide](../../docs/USER_GUIDE.md#calibration-and-faults).
