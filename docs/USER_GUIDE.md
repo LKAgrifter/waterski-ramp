@@ -94,7 +94,7 @@ At the bottom of the list is **Motor usage**: how much the ramp has been used si
 
 ![Motor usage, at the bottom of the DIAGNOSTICS list](images/user-guide/ramp-diagnostics-usage.png)
 
-- **Cycles**: every time the motor has run, from start to stop. A height move is usually one cycle, each press-and-hold on the MANUAL page is one, and a move that changes direction part way is two. Split into height moves and manual runs, and into up and down.
+- **Cycles**: every time the motor has run, from start to stop. A height move is usually one cycle, and each press-and-hold on the MANUAL page is one. A move that changes direction part way is two, and that includes every move down to 4.5 or 5.0 ft, because the ramp goes past and comes back up. Split into height moves and manual runs, and into up and down.
 - **Run time**: total time the motor has been on.
 - **Travelled**: total height the ramp has moved, in feet (counted each time it reaches a different height sensor).
 - **Avg step**: average time for one 0.5 ft step between sensors. Compare it with "Step" higher up the list: a step that takes noticeably longer than the average can mean the jack or motor is wearing or binding.

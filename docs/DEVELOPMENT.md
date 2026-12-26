@@ -270,8 +270,9 @@ Everything motor-specific is in `Motor_and_Failsafes_Ramp.ino` plus a few consta
   reverse while powered, settle before applying power.
 - **Reversal delay** `Change_Delay` (1 s) lets an induction motor spin down. Keep a delay for DC too (shorter is
   fine with braking).
-- **Speed-dependent settings:** `MOTOR_STEP_TIMEOUT_MS` (~1.5x the slowest step) and `STOP_OVERRUN_MS` (about half
-  the sensor "Zone" time). Re-measure both from the Diagnostics page after any motor or gearing change.
+- **Speed-dependent settings:** `MOTOR_STEP_TIMEOUT_MS` (~1.5x the slowest step), `STOP_OVERRUN_MS` (about half
+  the sensor "Zone" time) and `UNDERSHOOT_MAX_MS` (longer than the whole "Zone" time, but well short of a full step).
+  Re-measure "Step" and "Zone" from the Diagnostics page after any motor or gearing change.
 - **Current sensing:** GPIO 4 is wired for an AC current sensor (not implemented yet). A DC motor needs a DC sensor
   (shunt or Hall) and different reading code.
 - **Water interlock:** the pump relay's NC contact in the motor feed is wiring, not code. Rewire it into the new
@@ -281,7 +282,6 @@ Everything motor-specific is in `Motor_and_Failsafes_Ramp.ino` plus a few consta
 
 - If an NC sensor wire breaks while the ramp is *between* heights, the ramp believes it's at that height until it
   reaches a real sensor (then two read on -> sensor fault). Diagnostics "Sw on:" shows which sensors read on.
-- Games high scores are kept in RAM only.
 - Current sensing (GPIO 4) is not implemented yet: the overcurrent fault and its screen/radio flags exist, but nothing sets it (TODO in `updateMotorControl()`).
 - Remote LEDs: `updateHeightLeds()` and `updateWaterLed()` in its main tab, both from the ramp's telemetry (height LEDs
   as on the ramp: its height when stopped, a strobe in the direction of travel while moving, all off without a link).
