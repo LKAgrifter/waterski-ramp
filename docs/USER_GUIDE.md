@@ -94,7 +94,7 @@ At the bottom of the list is **Motor usage**: how much the ramp has been used si
 
 ![Motor usage, at the bottom of the DIAGNOSTICS list](images/user-guide/ramp-diagnostics-usage.png)
 
-- **Cycles**: every time the motor has run, from start to stop. A height move is usually one cycle, each press-and-hold on the MANUAL page is one, and a move that changes direction part way is two. Split into height moves and manual runs, and into up and down.
+- **Cycles**: every time the motor has run, from start to stop. A height move is usually one cycle, and each press-and-hold on the MANUAL page is one. A move that changes direction part way is two, and that includes every move down to 4.5 or 5.0 ft, because the ramp goes past and comes back up. Split into height moves and manual runs, and into up and down.
 - **Run time**: total time the motor has been on.
 - **Travelled**: total height the ramp has moved, in feet (counted each time it reaches a different height sensor).
 - **Avg step**: average time for one 0.5 ft step between sensors. Compare it with "Step" higher up the list: a step that takes noticeably longer than the average can mean the jack or motor is wearing or binding.
@@ -115,9 +115,9 @@ The remote has the same six pages. It sends each request to the ramp and shows w
 
 ![Remote HOME page: Ramp ONLINE](images/user-guide/remote-home.png)
 
-Same as the ramp's HOME, but the bottom line shows "Ramp: ONLINE / OFFLINE". Extra status messages: NO RAMP LINK, RAMP IN USE (someone is using the ramp's own buttons), REMOTE 2 IN CONTROL (another remote is using the ramp, see below) and NO RESPONSE (a request wasn't answered).
+Same as the ramp's HOME, but the bottom line shows "Ramp: ONLINE / OFFLINE". Extra status messages: NO RAMP LINK, RAMP IN USE (the ramp is moving to a height picked at the ramp, or someone is driving it with the ramp's own buttons), REMOTE 2 IN CONTROL (another remote is using the ramp, see below) and NO RESPONSE (a request wasn't answered).
 
-**One remote at a time.** When the ramp takes a height pick or manual drive from a remote, that remote has control until the ramp has stopped moving and 5 more seconds have passed. Meanwhile the other remotes can't pick a height or drive it by hand: their screens say "Remote 2 has control" (with that remote's number). Water still works from every remote, and the buttons on the ramp itself always win.
+**One remote at a time.** When the ramp takes a height pick or manual drive from a remote, that remote has control until the ramp has stopped moving and 5 more seconds have passed. Meanwhile the other remotes can't pick a height or drive it by hand: their screens say "Remote 2 has control" (with that remote's number). Water still works from every remote. The buttons on the ramp itself work at any time and take control from the remote.
 
 ### 2. WATER
 
@@ -141,6 +141,8 @@ Quick taps in TIMER mode are queued ("Adding +3 h...") and each counts exactly o
 ![Remote SET HEIGHT page: 5.0 ft picked, ramp moving up](images/user-guide/remote-setheight-moving.png)
 
 Works like the ramp: press a height button. The bottom line shows Sending..., then the ramp's progress, or why it was refused: "Ramp buttons in use", "Remote 2 has control", "No response, retry", "Ramp CAL REQUIRED".
+
+"Ramp buttons in use" also shows while the ramp is moving to a height picked at the ramp. Wait until it stops there, then pick again.
 
 ### 4. MANUAL ADJUST
 
@@ -180,6 +182,10 @@ The ramp only knows its height while it sits on one of the four sensors. When it
 ![Remote HOME page with no ramp link: heights blank, NO RAMP LINK](images/user-guide/remote-home-nolink.png)
 
 After switching the ramp off and on, it may show CAL REQUIRED if it isn't sitting on a sensor. Drive it to a height from the MANUAL page as above.
+
+### If a height measures wrong
+
+CAL REQUIRED only means the ramp has lost its place. It doesn't change how high 4.0, 4.5, 5.0 or 5.5 ft really is. Each height is set by where its magnetic switch is screwed to the aluminum extrusion beside the jack. To correct one, slide that switch with a screwdriver: [Calibrating a height](../hardware/height-switches/README.md#calibrating-a-height). There is no menu setting for it and nothing to reflash.
 
 ## Games
 
