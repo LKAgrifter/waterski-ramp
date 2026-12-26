@@ -77,7 +77,11 @@ or magnet. You need a screwdriver, a tape measure and a pencil or marker.
    move exactly as far as the switch did, so expect a second small adjustment.
 
 Do the same for each height. You can come to a height from above or below: the ramp always finishes a move to 4.5 or
-5.0 ft going up, so it stops in the same spot either way. It never goes past 4.0 ft, because that could crash the jack.
+5.0 ft going up, so it stops in the same spot either way. It doesn't do this at 4.0 ft, because
+going too low could crash the jack.
+
+> **Take care with the 4.0 ft switch.** It's also what stops the ramp at the bottom. Before sliding it down, check that
+> the jack still has room to travel lower, and stand by to cut the power on the first move to it.
 
 ### Tournament heights
 
