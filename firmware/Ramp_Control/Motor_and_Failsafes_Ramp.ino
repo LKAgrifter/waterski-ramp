@@ -89,7 +89,12 @@ void motorStop()
     motorUsageStop();
   }
 
-  state.localOverrideActive = false; // Once the ramp finishes its move, allow remote control again, always
+  // Once the ramp finishes its move, allow remote height picks again. A stop to reverse direction isn't the end of the
+  // move: a height picked at the ramp keeps its priority until the ramp gets there (or a fault ends the move).
+  const bool moveUnfinished = state.Control_Mode == MODE_AUTO && state.Height_Request_Active &&
+                              !diag.powerLoss && !diag.heightSensorFault && !diag.motorTimeoutFault;
+  if (!moveUnfinished)
+    state.localOverrideActive = false;
   
   setRelay(Power_Relay, false);  //Deactivate Motor Power
   state.Motor_Running = false; //Set state of motor to stopped

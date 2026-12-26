@@ -179,6 +179,9 @@ height it just left drives back to it.
   reads on after `UNDERSHOOT_MAX_MS` (20 s, ~45 mm) is stuck or has a broken wire: SENSOR FAULT, motor stopped.
   Changing the pick or driving manually cancels it. In the usage counters such a move is two cycles (one down, one up).
   Test: `motion_undershoot.cpp`.
+- **Height picks at the ramp beat remote picks** until the ramp arrives (`localOverrideActive`), including through a
+  direction reversal: remote height picks get `ACK_LOCKED`. A fault or manual drive ends it, and a remote's manual drive
+  still takes over on purpose. Test: `local_priority.cpp`.
 - **Per-step motor timeout** `MOTOR_STEP_TIMEOUT_MS` (100 s): restarts at every sensor reached. Diagnostics shows
   the measured "Step" time; set ~1.5x the slowest step.
 - **Motor usage counters** (`MotorUsage motorUse`, bottom of the ramp's Diagnostics list): cycles (= motor runs,
